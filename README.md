@@ -12,6 +12,13 @@ and license.
 
 ## What changed, and what deliberately did not
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/architecture-dark.svg">
+  <img alt="Row-by-row comparison of the published Galaxy setup and this rewrite. Inputs, the 11 steps of workflow 1, and the external bio tools are the same on both sides. Different: workflow 2 becomes one 412-step DAG instead of 403 steps run separately, 366 Galaxy tool jobs become one static Rust binary, Galaxy's job queue becomes Nextflow and Docker, and 19 samples take 2 minutes 12 seconds instead of hours. Fixed: the hand-off between the workflows is automatic rather than manual, and the epitope branch produces 64 CSP and 20 MSP2 binders instead of being empty. Outputs are byte-identical, 654 of 654 per-step and 678 of 678 end-to-end outside IQ-TREE and IEDB." src="docs/img/architecture-light.svg">
+</picture>
+
+The same comparison in text:
+
 | | Galaxy (published) | Here |
 |---|---|---|
 | Workflows | two, run separately | one DAG, 412 steps |

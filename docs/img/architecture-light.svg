@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 756" width="952" height="756" role="img" aria-labelledby="t d">
+<title id="t">The published Galaxy workflows compared with the Nextflow and Rust rewrite</title>
+<desc id="d">Two columns, row by row. Left: the published setup, two Galaxy workflows run separately on usegalaxy.eu with a manual hand-off between them, 366 text and table steps as Galaxy tool jobs, and an empty epitope branch. Right: the rewrite, one Nextflow DAG of 412 steps in Docker, the hand-off automatic, every text and table step reimplemented in one Rust binary, the external bioinformatics tools unchanged and pinned by digest, and the epitope branch producing results. Inputs, bio tools and outputs are the same on both sides; 19 samples take hours on Galaxy and 2 minutes 12 seconds here.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}.h{font-size:15px;font-weight:600;fill:#1f2328}.hs{font-size:11.5px;fill:#59636e}.rl{font-size:10.5px;font-weight:600;fill:#59636e;letter-spacing:.04em;text-transform:uppercase}.a{font-size:13px;font-weight:600;fill:#1f2328}.b{font-size:11px;fill:#59636e}.g{font-size:12px;font-weight:600;fill:#8c959f}</style>
+<rect width="952" height="756" fill="#ffffff"/>
+<text class="h" x="175" y="40">Published: Galaxy</text>
+<text class="hs" x="175" y="58">usegalaxy.eu, two workflows run one after the other</text>
+<text class="h" x="570" y="40">Rewrite: Nextflow + Rust</text>
+<text class="hs" x="570" y="58">one pipeline, Docker, any Nextflow executor</text>
+<line x1="32" y1="74" x2="920" y2="74" stroke="#d8dee4" stroke-width="1"/>
+<rect x="175.0" y="92" width="11" height="11" rx="3" fill="#f3f6f9" stroke="#cdd7e0"/>
+<text class="b" x="192.0" y="101.5">same on both sides</text>
+<rect x="320.8" y="92" width="11" height="11" rx="3" fill="#eaf3fb" stroke="#a6cdea"/>
+<text class="b" x="337.8" y="101.5">done differently</text>
+<rect x="455.4" y="92" width="11" height="11" rx="3" fill="#eaf6ee" stroke="#9ed0b0"/>
+<text class="b" x="472.4" y="101.5">manual or broken before</text>
+<text class="rl" x="32" y="158.0">INPUTS</text>
+<rect x="175" y="126" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="189" y="149">FASTQs + renaming table</text>
+<text class="b" x="189" y="167">uploaded to a Galaxy history</text>
+<rect x="570" y="126" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="584" y="149">the same files</text>
+<text class="b" x="584" y="167">--fastq_dir or a samplesheet</text>
+<text class="g" x="547.5" y="158.0" text-anchor="middle">=</text>
+<text class="rl" x="32" y="224.0">WORKFLOW 1</text>
+<rect x="175" y="192" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="189" y="215">11 steps</text>
+<text class="b" x="189" y="233">read counts, mean + 2 SD</text>
+<rect x="570" y="192" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="584" y="215">the same 11 steps</text>
+<text class="b" x="584" y="233">as one sub-workflow</text>
+<text class="g" x="547.5" y="224.0" text-anchor="middle">=</text>
+<text class="rl" x="32" y="290.0">HAND-OFF</text>
+<rect x="175" y="258" width="350" height="56" rx="7" fill="#eaf6ee" stroke="#9ed0b0" stroke-width="1"/>
+<text class="a" x="189" y="281">manual</text>
+<text class="b" x="189" y="299">read the threshold, paste the movie name</text>
+<rect x="570" y="258" width="350" height="56" rx="7" fill="#eaf6ee" stroke="#9ed0b0" stroke-width="1"/>
+<text class="a" x="584" y="281">automatic</text>
+<text class="b" x="584" y="299">both detected; flags to override</text>
+<text class="g" x="547.5" y="290.0" text-anchor="middle">→</text>
+<text class="rl" x="32" y="356.0">WORKFLOW 2</text>
+<rect x="175" y="324" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="189" y="347">403 steps, run separately</text>
+<text class="b" x="189" y="365">depth 90, 35 map-over</text>
+<rect x="570" y="324" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="584" y="347">the same DAG, one run</text>
+<text class="b" x="584" y="365">412 steps end to end</text>
+<text class="g" x="547.5" y="356.0" text-anchor="middle">→</text>
+<text class="rl" x="32" y="422.0">TEXT STEPS</text>
+<rect x="175" y="390" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="189" y="413">366 Galaxy tool jobs</text>
+<text class="b" x="189" y="431">Python, awk, coreutils, pandas</text>
+<rect x="570" y="390" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="584" y="413">one static Rust binary</text>
+<text class="b" x="584" y="431">pgt, 23 tools, 94 unit tests</text>
+<text class="g" x="547.5" y="422.0" text-anchor="middle">→</text>
+<text class="rl" x="32" y="488.0">BIO TOOLS</text>
+<rect x="175" y="456" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="189" y="479">BLAST+, EMBOSS, MAFFT,</text>
+<text class="b" x="189" y="497">IQ-TREE, OpenMS, IEDB</text>
+<rect x="570" y="456" width="350" height="56" rx="7" fill="#f3f6f9" stroke="#cdd7e0" stroke-width="1"/>
+<text class="a" x="584" y="479">unchanged</text>
+<text class="b" x="584" y="497">same images, pinned by digest</text>
+<text class="g" x="547.5" y="488.0" text-anchor="middle">=</text>
+<text class="rl" x="32" y="554.0">EPITOPES</text>
+<rect x="175" y="522" width="350" height="56" rx="7" fill="#eaf6ee" stroke="#9ed0b0" stroke-width="1"/>
+<text class="a" x="189" y="545">empty</text>
+<text class="b" x="189" y="563">stale filter against today's IEDB</text>
+<rect x="570" y="522" width="350" height="56" rx="7" fill="#eaf6ee" stroke="#9ed0b0" stroke-width="1"/>
+<text class="a" x="584" y="545">64 CSP, 20 MSP2 binders</text>
+<text class="b" x="584" y="563">--faithful_iedb restores the old path</text>
+<text class="g" x="547.5" y="554.0" text-anchor="middle">→</text>
+<text class="rl" x="32" y="620.0">SCHEDULING</text>
+<rect x="175" y="588" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="189" y="611">Galaxy server</text>
+<text class="b" x="189" y="629">a queue per job</text>
+<rect x="570" y="588" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="584" y="611">Nextflow + Docker</text>
+<text class="b" x="584" y="629">laptop, cluster or cloud</text>
+<text class="g" x="547.5" y="620.0" text-anchor="middle">→</text>
+<text class="rl" x="32" y="686.0">RUNTIME</text>
+<rect x="175" y="654" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="189" y="677">hours</text>
+<text class="b" x="189" y="695">550 ok, 5 error</text>
+<rect x="570" y="654" width="350" height="56" rx="7" fill="#eaf3fb" stroke="#a6cdea" stroke-width="1"/>
+<text class="a" x="584" y="677">2 min 12 s</text>
+<text class="b" x="584" y="695">the same 5 fail, byte-identical rest</text>
+<text class="g" x="547.5" y="686.0" text-anchor="middle">→</text>
+<line x1="32" y1="722" x2="920" y2="722" stroke="#d8dee4" stroke-width="1"/>
+<text class="b" x="32" y="742">Outputs are byte-identical: 654 of 654 per-step comparisons, and 678 of 678 end-to-end files outside IQ-TREE and IEDB.</text>
+</svg>
