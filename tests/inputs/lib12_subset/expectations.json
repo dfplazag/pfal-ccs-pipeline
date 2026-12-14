@@ -1,0 +1,66 @@
+{
+  "execution_id": "wf1_read_count_threshold",
+  "basis": "independent local computation (not part of the workflow)",
+  "water_controls_local_counts": {
+    "n": 8,
+    "values": [
+      31,
+      37,
+      126,
+      23,
+      38,
+      10,
+      32,
+      40
+    ],
+    "mean": 42.125,
+    "sd_ddof1": 35.268105785741966,
+    "threshold_mean_plus_2sd": 112.66121157148393,
+    "population_sd_ddof0": 32.99029213268655,
+    "threshold_with_population_sd": 108.1055842653731,
+    "ceil_threshold": 113
+  },
+  "water_controls_ena_read_count": {
+    "n": 8,
+    "values": [
+      31,
+      37,
+      126,
+      23,
+      38,
+      10,
+      32,
+      40
+    ],
+    "mean": 42.125,
+    "sd_ddof1": 35.268105785741966,
+    "threshold_mean_plus_2sd": 112.66121157148393,
+    "population_sd_ddof0": 32.99029213268655,
+    "threshold_with_population_sd": 108.1055842653731,
+    "ceil_threshold": 113
+  },
+  "documented_expectation_from_ena": 112.66121157148393,
+  "pinned_wf2_threshold_condition": "c2>=113",
+  "total_reads_all_samples": 42051,
+  "per_sample_local_counts": {
+    "dH2O_negative_control_control_lib12_Plate1_H12": 31,
+    "dH2O_negative_control_control_lib12_Plate1_H3": 37,
+    "dH2O_negative_control_control_lib12_Plate2_F12": 126,
+    "dH2O_negative_control_control_lib12_Plate2_G8": 23,
+    "dH2O_negative_control_control_lib12_Plate3_H12": 38,
+    "dH2O_negative_control_control_lib12_Plate3_H3": 10,
+    "dH2O_negative_control_control_lib12_Plate4_F12": 32,
+    "dH2O_negative_control_control_lib12_Plate4_G8": 40,
+    "1_10_NF54__cultured_parasite_control_lib12_Plate3_B12": 5649,
+    "1_100_NF54_cultured_parasite_control_lib12_Plate3_C12": 3533,
+    "1_1000_NF54_cultured_parasite_control_lib12_Plate3_D12": 4243,
+    "10_Nyamisati_2016_Tanzania_lib12_Plate1_B2": 2549,
+    "101_Nyamisati_1999_Tanzania_lib12_Plate2_E1": 6401,
+    "102_Nyamisati_1999_Tanzania_lib12_Plate2_F1": 2172,
+    "104_Nyamisati_1999_Tanzania_lib12_Plate2_H1": 6021,
+    "106_Nyamisati_1999_Tanzania_lib12_Plate2_B2": 2807,
+    "107_Nyamisati_1999_Tanzania_lib12_Plate2_C2": 4386,
+    "109_Nyamisati_1999_Tanzania_lib12_Plate2_E2": 2429,
+    "11_Nyamisati_2016_Tanzania_lib12_Plate1_C2": 1524
+  }
+}
