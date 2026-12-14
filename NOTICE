@@ -1,0 +1,19 @@
+P. falciparum multi-antigen CCS amplicon pipeline (Nextflow + Rust)
+Copyright 2026 David Fernando Plaza
+
+This product includes software developed for the Galaxy Project and by its
+tool authors. Third-party components redistributed in this repository are
+listed in THIRD-PARTY.md, with their upstream source, exact revision and
+licence. Those components keep their own licences; the Apache License 2.0 in
+LICENSE covers only the original work in this repository.
+
+The Galaxy workflow exports under galaxy/workflows/ and the reference FASTAs
+under galaxy/reference_fastas/ originate with the authors of:
+
+  Plaza DF et al. "A genomic platform for surveillance and antigen discovery
+  in Plasmodium spp. using long-read amplicon sequencing."
+  Cell Reports Methods (2023). doi:10.1016/j.crmeth.2023.100574
+
+  Plaza DF et al. STAR Protocols (2025). doi:10.1016/j.xpro.2025.104093
+
+and are covered by galaxy/LICENSE-STAR_protocols_multiantigen_Pfalciparum.
