@@ -1,0 +1,31 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/datatypes/sequence.py lines 723-749
+# Topic: BaseFastq.set_meta
+# Full-file sha256: 45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628
+# ---8<---
+class BaseFastq(Sequence):
+    """Base class for FastQ sequences"""
+
+    edam_format = "format_1930"
+    file_ext = "fastq"
+    bases_regexp = re.compile(r"^[NGTAC 0123\.]*$", re.IGNORECASE)
+
+    def set_meta(self, dataset: DatasetProtocol, overwrite: bool = True, **kwd) -> None:
+        """
+        Set the number of sequences and the number of data lines
+        in dataset.
+        FIXME: This does not properly handle line wrapping
+        """
+        if self.max_optional_metadata_filesize >= 0 and dataset.get_size() > self.max_optional_metadata_filesize:
+            dataset.metadata.data_lines = None
+            dataset.metadata.sequences = None
+            return
+        data_lines = 0
+        sequences = 0
+        with compression_utils.get_fileobj(dataset.get_file_name()) as in_file:
+            for line in iter_start_of_line(in_file, 1):
+                if line.startswith("@") and data_lines % 4 == 0:
+                    sequences += 1
+                data_lines += 1
+            dataset.metadata.data_lines = data_lines
+            dataset.metadata.sequences = sequences
+

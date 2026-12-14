@@ -1,0 +1,36 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "bgruening",
+ "name": "unique",
+ "changeset_revision": "7ce75adb93be",
+ "changeset_node": "7ce75adb93be2996ab3750fa0a2927723a084449",
+ "changeset_local_rev": 1,
+ "changeset_date": "2013-09-08 12:29 -0400",
+ "changeset_description": "Uploaded",
+ "upstream_source": null,
+ "toolshed_repository_api": {
+  "id": "e9d772a27c450e74",
+  "remote_repository_url": null,
+  "homepage_url": null,
+  "description": "Advanced unique lines program using GNU sort"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "7ce75adb93be",
+  "date": "2013-09-08 12:29 -0400"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/bgruening/unique/archive/7ce75adb93be.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/bgruening/unique (Mercurial wire protocol, anonymous) then hg archive -r 7ce75adb93be -t tgz --prefix unique-7ce75adb93be/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "unique-7ce75adb93be.tar.gz",
+ "archive_sha256": "5b3e72cbd5283d3add008502037996da178e99d222e55b8677d7d390951bf027",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "31d84645443f92ac99e642031e05dc268ae2c37b98c744774b5de4f01407e87c",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "260c0be6f77dfd8d6289ade98f208833119c26136e6d4ed853cf1e7d553ce935",
+  "uniq.py": "4520a9a0464f6bfdb40780bab9b7c55fb234fa39d0f097d072f65ff63961230a",
+  "uniq.xml": "db8a6a1c91f0e24d844e28037492af21dcace90507204760d4256673f0831ca6"
+ }
+}

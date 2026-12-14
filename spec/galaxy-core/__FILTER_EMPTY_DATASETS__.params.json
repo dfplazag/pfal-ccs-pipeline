@@ -1,0 +1,213 @@
+{
+ "tool_id": "__FILTER_EMPTY_DATASETS__",
+ "pinned_versions_in_ga": [
+  "1.0.0"
+ ],
+ "n_steps": 14,
+ "n_distinct_parameter_sets": 1,
+ "parameter_sets": [
+  {
+   "params": {
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 141,
+     "label": "filters_out_csp_negative_samples",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "137.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 212,
+     "label": "glurp_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "209.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 214,
+     "label": "msp2_sizevars_0_14_cov_threshold_filtered_empty_samples",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "211.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 218,
+     "label": "msp1_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "213.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 230,
+     "label": "msp1_sizevar_readcov_RO33_post_thresholding_filtered_empty",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "222.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 231,
+     "label": "msp1_sizevar_readcov_K1_post_thresholding_filtered_empty",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "223.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 233,
+     "label": "msp1_sizevar_readcov_MAD20_post_thresholding_filtered_empty",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "226.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 257,
+     "label": "glurp_filtered_empty_samples_postseqvar_thresholding_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "254.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 259,
+     "label": "msp2_filtered_empty_samples_postseqvar_thresholding",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "256.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 263,
+     "label": "msp1_filtered_empty_samples_postseqvar_thresholding_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "258.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 327,
+     "label": "msp2_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "326.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 333,
+     "label": "msp2_sizevar_readcov_FC27_post_thresholding_filtered_empty",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "329.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 334,
+     "label": "msp2_sizevar_readcov_IC_post_thresholding_filtered_empty",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "330.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 346,
+     "label": "msp2_filtered_empty_samples_postseqvar_thresholding_r2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "345.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

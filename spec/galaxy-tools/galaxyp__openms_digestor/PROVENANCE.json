@@ -1,0 +1,109 @@
+{
+  "owner": "galaxyp",
+  "name": "openms_digestor",
+  "tool_shed": "toolshed.g2.bx.psu.edu",
+  "tools_used_from_repo": [
+    "Digestor 3.1+galaxy0"
+  ],
+  "changeset_revision": "74db964d4818",
+  "changeset_node": "74db964d481832a9d532b49df659bd910a7958e2",
+  "numeric_revision": 15,
+  "changeset_date": "2024-06-14 21:36 +0000",
+  "changeset_description": "planemo upload for repository https://github.com/galaxyproteomics/tools-galaxyp/tree/master/tools/openms commit 5c080b1e2b99f1c88f4557e9fec8c45c9d23b906",
+  "upstream_source": {
+    "repository_url": "https://github.com/galaxyproteomics/tools-galaxyp/tree/master/tools/openms",
+    "commit": "5c080b1e2b99f1c88f4557e9fec8c45c9d23b906",
+    "note": "commit taken from the planemo upload message of the Tool Shed changeset"
+  },
+  "requested_archive_url": "https://toolshed.g2.bx.psu.edu/repos/galaxyp/openms_digestor/archive/74db964d4818.tar.gz",
+  "requested_archive_result": "HTTP 403 Forbidden (\"Authentication is required to access this page\") on 2026-12-13; /raw-file/ and /file/ hgweb endpoints also 403",
+  "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/galaxyp/openms_digestor  (official Tool Shed Mercurial endpoint, anonymous) ; hg archive -r 74db964d4818 -t tgz --prefix openms_digestor-74db964d4818/ openms_digestor-74db964d4818.tar.gz",
+  "mercurial_version": "7.2.6 (PyPI, isolated venv in scratchpad)",
+  "archive_file": "openms_digestor-74db964d4818.tar.gz",
+  "archive_sha256": "ba09a2db6dfa97a5c5bdf8a25acdfb15f77e7f182df869877c3db3db55aaf3a0",
+  "archive_size_bytes": 21382,
+  "archive_note": "Archive generated locally by `hg archive` from the official Tool Shed repo at the pinned changeset; bytes are not those served by the Tool Shed /archive/ endpoint (which now requires login). Use tree_sha256 / per-file sha256 to verify content.",
+  "extracted_to": "src/openms_digestor-74db964d4818/",
+  "tree_sha256": "de2e317e893937b821579588ad48dcc66c470c4bef636c1bbbd7d7e89b585677",
+  "tree_sha256_definition": "sha256 over sorted lines \"<relpath>\\0<sha256(file)>\\n\" for every file under src/<name>-<changeset>/ (includes .hg_archival.txt)",
+  "file_count": 14,
+  "files": [
+    {
+      "path": ".hg_archival.txt",
+      "sha256": "dfa9cce1d7ce1fb2e8b685c6c0c3ed332175a9c8e3d99d1e4b2963acb2dc0ad1",
+      "size": 174
+    },
+    {
+      "path": "Digestor.xml",
+      "sha256": "b8aa73da07bda5f3ebbd3493f880c179e31c18cdcb18d5c5b545b1f400614d91",
+      "size": 6963
+    },
+    {
+      "path": "fill_ctd.py",
+      "sha256": "bb0086bac2773b14d805cee14797970b229a1bdd3bc30af8005f9f17873f2278",
+      "size": 6796
+    },
+    {
+      "path": "get_tests.py",
+      "sha256": "38eda242f0c9b3a5b018b78a9e0da70a1f7eda51413cb2a89875086ec9df93ed",
+      "size": 11932
+    },
+    {
+      "path": "macros.xml",
+      "sha256": "352b9a7ba6f11af023afd6a8d7ba9d9d8f74a31a0f6dad8e0849effa983e72ab",
+      "size": 7114
+    },
+    {
+      "path": "prepare_test_data_manual.sh",
+      "sha256": "000cd36ba5ee404fab1be127af3e450da0ae4c6db9d5631b8785649a550d1ebd",
+      "size": 10468
+    },
+    {
+      "path": "readme.md",
+      "sha256": "34a56379cc1e3744a5a9be2dd707a2ef3a3b59bee418c2002ab85ef1c12fd871",
+      "size": 6022
+    },
+    {
+      "path": "test-data.sh",
+      "sha256": "62b176a00cad94aac63931d75d65a3d81c92153b0d7fc7cd001e35a99043b21b",
+      "size": 13048
+    },
+    {
+      "path": "test-data/pepnovo_models.loc",
+      "sha256": "78e298d66a5d4cf4548cac69c7865a47d1b143a2cdbc7da196f14a6b4b3bb582",
+      "size": 712
+    },
+    {
+      "path": "test-data/random.fa",
+      "sha256": "5eed23d1ce13d4bd85b2d8343b91ce8272717ede171c6bb141b72a0e61c89343",
+      "size": 1125
+    },
+    {
+      "path": "test-data/random_RNA.fa",
+      "sha256": "2d2f73b697999efbfc41e5947659fbd581b2130afd1ff384c807f8c58fed9f45",
+      "size": 1014
+    },
+    {
+      "path": "tool-data/pepnovo_models.loc.sample",
+      "sha256": "c556c0274d66440444156d9fcf271d91a7c06a8c8f08cac4f996afdc2c036d81",
+      "size": 1152
+    },
+    {
+      "path": "tool_data_table_conf.xml.sample",
+      "sha256": "d150e993a27bcf9e5d3cf1f6ce82c00097c1e9974dcad8f228b997551630d6a2",
+      "size": 252
+    },
+    {
+      "path": "tool_data_table_conf.xml.test",
+      "sha256": "d30fa10f5605cac890476c1f837ff48e61e148567f70694328eaaf5af0b65c3e",
+      "size": 240
+    }
+  ],
+  "tool_shed_tip_at_retrieval": {
+    "numeric_revision": 17,
+    "node": "0065e5a5bc522ed6d1854c72d130a75f50bbdce3",
+    "date": "2026-11-30 00:28 +0000"
+  },
+  "retrieved_at": "2026-12-13T21:22:14Z",
+  "executed": "nothing from this repository was executed"
+}

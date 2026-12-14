@@ -1,0 +1,33 @@
+{
+ "out_opts": null,
+ "precision": "20",
+ "singtabop": {
+  "use_type": "multiple",
+  "__current_case__": 1,
+  "tables": [
+   {
+    "__index__": 0,
+    "input": "<connected>",
+    "col_row_names": null,
+    "adv": {
+     "header": null,
+     "nrows": null,
+     "skipfooter": null,
+     "skip_blank_lines": true
+    }
+   },
+   {
+    "__index__": 1,
+    "input": "<connected>",
+    "col_row_names": null,
+    "adv": {
+     "header": null,
+     "nrows": null,
+     "skipfooter": null,
+     "skip_blank_lines": true
+    }
+   }
+  ],
+  "fulltable_custom_expr": "table1 + (table2 * 2)"
+ }
+}

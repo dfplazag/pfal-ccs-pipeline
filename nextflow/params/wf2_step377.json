@@ -1,0 +1,19 @@
+{
+ "col1": "1",
+ "col2": "5",
+ "columns": [
+  {
+   "__index__": 0,
+   "datacol": "2"
+  },
+  {
+   "__index__": 1,
+   "datacol": "5"
+  },
+  {
+   "__index__": 2,
+   "datacol": "4"
+  }
+ ],
+ "input1": "<connected>"
+}

@@ -1,0 +1,14 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/model/metadata.py lines 598-607
+# Topic: ColumnTypesParameter.to_string (',' join)
+# Full-file sha256: 267945b70a197c71053c968d7ab3f58e926b2995b5c31a0cd706db776c07e811
+# ---8<---
+class ColumnTypesParameter(MetadataParameter):
+    def to_string(self, value):
+        return ",".join(map(str, value))
+
+
+class ListParameter(MetadataParameter):
+    def to_string(self, value):
+        return ",".join(str(x) for x in value)
+
+

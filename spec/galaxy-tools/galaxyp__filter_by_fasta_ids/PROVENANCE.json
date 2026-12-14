@@ -1,0 +1,59 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "galaxyp",
+ "name": "filter_by_fasta_ids",
+ "changeset_revision": "dff7df6fcab5",
+ "changeset_node": "dff7df6fcab54854395a9462781e3c2512aefdf0",
+ "changeset_local_rev": 5,
+ "changeset_date": "2019-05-15 03:18 -0400",
+ "changeset_description": "planemo upload for repository https://github.com/galaxyproteomics/tools-galaxyp/tree/master/tools/filter_by_fasta_ids commit f608f41d45664d04d3124c6ebc791bf8a566b3c5",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproteomics/tools-galaxyp/tree/master/tools/filter_by_fasta_ids",
+  "commit": "f608f41d45664d04d3124c6ebc791bf8a566b3c5"
+ },
+ "toolshed_repository_api": {
+  "id": "b02b4c7fade8373d",
+  "remote_repository_url": "https://github.com/galaxyproteomics/tools-galaxyp/tree/master/tools/filter_by_fasta_ids",
+  "homepage_url": null,
+  "description": "Filter FASTA on the headers and/or the sequences"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "dff7df6fcab5",
+  "date": "2019-05-15 03:18 -0400"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/galaxyp/filter_by_fasta_ids/archive/dff7df6fcab5.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/galaxyp/filter_by_fasta_ids (Mercurial wire protocol, anonymous) then hg archive -r dff7df6fcab5 -t tgz --prefix filter_by_fasta_ids-dff7df6fcab5/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "filter_by_fasta_ids-dff7df6fcab5.tar.gz",
+ "archive_sha256": "9aa63777c7f270ea7b885b28da904feb3d64a35f04da82b9d2a28d835617363c",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "fb200ccd87125c6de378501ed33a102aebf18612f7ed4d43442f998f025363b7",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "cb99ae9887a48997b87d11baef5d25228f8432689d04012f4cb8ab6f5218ac91",
+  "COPYING": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+  "README.md": "cb5027537c7331ad3503d369575bc9e38b588c6df0143509a60f3af94ca343ef",
+  "filter_by_fasta_ids.py": "12fb23ba0e9828231a75f91c29eea7f071afa77ab3d3d9268fe5e3e7300cfa8c",
+  "filter_by_fasta_ids.xml": "a729210b5726d4e8c8f8f56ad255a128afa6e6c55f65b3e97a25bd6f203fa6ce",
+  "test-data/discarded_header_regexp.fasta": "ba8fe974e5ac64600f7b2887f3d923b9ba4e40085b038dc9c4dcf0255b749762",
+  "test-data/discarded_header_regexp_sequence_regexp.fasta": "985282ccf8e080518885f6cade57e9d785fb73b2022b243de6e43b4d3485882e",
+  "test-data/discarded_max_length4.fasta": "072dc50f9f37fd5229ee47936cd6f66876aa5acd7acf6a30d557f0a1582873bb",
+  "test-data/discarded_min_length5.fasta": "0d3c47ce7aa7eac454e457eebe2ca2570052a79d88ffa1f90ccf37830fa7fdf4",
+  "test-data/discarded_not_dedup.fasta": "f2e2d28376c23c0f9cfd4cfd97725c8108a292f3349c66070b97b3b14e22bd42",
+  "test-data/discarded_sequence_regexp.fasta": "23ac97caedfcc6aa52b362df7e862added24eb91c36fe634e2d67021c1790f60",
+  "test-data/ids.txt": "f7a7423bc216918185df235152d8ea97046c5e0005c6c535c3c127d7b0a77a24",
+  "test-data/ids_sp.txt": "7ba38c97d6aa38e1d2525813e4383d4179d8cd80972ad41d4f6080736dab1a48",
+  "test-data/input.fasta": "371b1f0afa32bd4f92b0ed97417c175d8f51c3d4aade3c87e509f5bf5886a5dc",
+  "test-data/input_sp.fasta": "88c56088efcdf7e6c643689079ab07cb76c428e6e5dddfa794d940401ba2d87b",
+  "test-data/output_dedup.fasta": "f8bd8d21541bcde8e65538ffef20ca3ca0b79284f1d7f85be3568133c007f41f",
+  "test-data/output_header_regexp.fasta": "ff21a0e3cae9ec703495fa1fbea5b5d077646e658315f98f63cacd46183f8cf0",
+  "test-data/output_header_regexp_sequence_regexp.fasta": "203ccc22d7e6314e73f22bef3faa30a3dba3dd7fe8224cb5cdddc8a4bba2f177",
+  "test-data/output_max_length4.fasta": "0d3c47ce7aa7eac454e457eebe2ca2570052a79d88ffa1f90ccf37830fa7fdf4",
+  "test-data/output_min_length5.fasta": "072dc50f9f37fd5229ee47936cd6f66876aa5acd7acf6a30d557f0a1582873bb",
+  "test-data/output_not_dedup.fasta": "e07e0f142e52b9128b33423f5aebb50250f4fc806250f2faae144389bef97e65",
+  "test-data/output_sequence_regexp.fasta": "d64e6370e204dec1d4f4fa61bf694c5cf258a92d49f46b8b8be22d84f5ec852a",
+  "test-data/output_sp_dedup.fasta": "135ff5a15a8863f432456b87172b9317a3ac656854b4d7ffb4e5db05479390f4"
+ }
+}

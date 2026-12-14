@@ -1,0 +1,778 @@
+{
+ "tool_short_id": "tab2fasta",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/devteam/tabular_to_fasta/tab2fasta/1.1.1"
+ ],
+ "tool_versions": [
+  "1.1.1"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "0a7799698fe5",
+  "name": "tabular_to_fasta",
+  "owner": "devteam",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 22,
+ "n_distinct_param_sets": 8,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "tab2fasta#1",
+   "n_steps": 1,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "3",
+    "title_col": "1,2"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 1,2 3 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 26,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 16,
+        "label": "csp_neg_strand_seqs",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#2",
+   "n_steps": 7,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "3",
+    "title_col": "6"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 6 3 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 44,
+     "label": "msp2_pos_strand_fasta",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 28,
+        "label": null,
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_pos_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 45,
+     "label": "msp2_neg_strand_fasta",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 29,
+        "label": null,
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_neg_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 294,
+     "label": "glurp_fasta_dnaseqs_pre_MAFFT_wo_root",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 291,
+        "label": null,
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "glurp_fasta_dnaseqs_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 303,
+     "label": "msp1_fasta_dnaseqs_pre_MAFFT_wo_root",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 295,
+        "label": null,
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp1_fasta_dnaseqs_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 378,
+     "label": "msp2_protseq_fasta_pre_MAFFT",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 375,
+        "label": "msp2_creates_c6_w_fastaheader",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_protseq_fasta_pre_MAFFT"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 379,
+     "label": "msp2_fasta_protseqs_pre_MAFFT_wo_root",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 376,
+        "label": "msp2_creates_C6_w_fasta_headers",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_fasta_protseqs_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 380,
+     "label": "msp2_fasta_dnaseqs_pre_MAFFT_wo_root",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 377,
+        "label": "msp2_creates_C6_w_fasta_headers_pre_MAFFT_wo_root",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_fasta_dnaseqs_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#3",
+   "n_steps": 8,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "2",
+    "title_col": "1"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 1 2 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 48,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 32,
+        "label": "glurp_pos_strand_seqs_oligo2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "pos_strand_fasta_oligo2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 49,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 33,
+        "label": "glurp_neg_strand_seqs_oligo1",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "neg_strand_fasta_oligo1"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 50,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 34,
+        "label": "glurp_neg_strand_seqs_oligo2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "neg_strand_fasta_oligo2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 51,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 35,
+        "label": " glurp_pos_strand_seqs_oligo1",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "pos_strand_fasta_oligo1"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 52,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 36,
+        "label": "msp1_neg_strand_seqs_oligo2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "neg_strand_fasta_oligo2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 53,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 37,
+        "label": "msp1_pos_strand_seqs_oligo2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "pos_strand_fasta_oligo2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 54,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 38,
+        "label": "msp1_neg_strand_seqs_oligo1",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "neg_strand_fasta_oligo1"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 55,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 39,
+        "label": "msp1_pos_strand_seqs_oligo1",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "pos_strand_fasta_oligo1"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#4",
+   "n_steps": 1,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "3",
+    "title_col": [
+     "6"
+    ]
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 6 3 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 56,
+     "label": null,
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 43,
+        "label": "csp_creates_c6_with_fasta_headers",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#5",
+   "n_steps": 1,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "2",
+    "title_col": "6"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 6 2 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 161,
+     "label": "csp_fasta_dnaseqs_pre_MAFFT_wo_root",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 157,
+        "label": "csp_creates_c6_with_fasta_headers_premafft",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "csp_fasta_dnaseqs_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#6",
+   "n_steps": 1,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "2",
+    "title_col": [
+     "1"
+    ]
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 1 2 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 180,
+     "label": "csp_protseqs_fasta_no_ds_aaseq",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 176,
+        "label": "csp_protseqs_tabular_no_ds_aaseq",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "csp_protseqs_tabular_no_ds_aaseq"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": null
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#7",
+   "n_steps": 1,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "35",
+    "title_col": "1"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 1 35 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 201,
+     "label": "msp2_Fasta_pre_blastn_noise_reduction",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 196,
+        "label": "msp2_creates_C35_w_full_msp2_posstrand",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_Fasta_pre_blastn_noise_reduction"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tab2fasta#8",
+   "n_steps": 2,
+   "params": {
+    "input": "<connected>",
+    "seq_col": "3",
+    "title_col": "11"
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/tabular_to_fasta.py' '<input>' 11 3 '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 283,
+     "label": "msp2_fasta_reads_postsizevar_postseqvar_thresholding",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 279,
+        "label": "msp2_reads_passing_seqvar_thresholding",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_fasta_reads_postsizevar_postseqvar_thresholding"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 357,
+     "label": "msp2_fasta_reads_postsizevar_postseqvar_thresholding_r2",
+     "name": "Tabular-to-FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 355,
+        "label": "msp2_reads_passing_seqvar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_fasta_reads_postsizevar_postseqvar_thresholding_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  }
+ ]
+}

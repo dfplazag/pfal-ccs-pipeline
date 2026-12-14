@@ -1,0 +1,41 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "devteam",
+ "name": "add_value",
+ "changeset_revision": "023f0a3760b3",
+ "changeset_node": "023f0a3760b3ba3d73bf9952c3430ec3f5404a2e",
+ "changeset_local_rev": 4,
+ "changeset_date": "2023-09-29 15:06 +0000",
+ "changeset_description": "planemo upload for repository https://github.com/galaxyproject/tools-devteam/tree/master/tools/add_value commit 4066016ffafd7918ba9826db4f3c6fb41315e942",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/add_value",
+  "commit": "4066016ffafd7918ba9826db4f3c6fb41315e942"
+ },
+ "toolshed_repository_api": {
+  "id": "c6c0851ba1e27e2b",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/add_value",
+  "homepage_url": null,
+  "description": "Add a value as a new column."
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "023f0a3760b3",
+  "date": "2023-09-29 15:06 +0000"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/devteam/add_value/archive/023f0a3760b3.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/add_value (Mercurial wire protocol, anonymous) then hg archive -r 023f0a3760b3 -t tgz --prefix add_value-023f0a3760b3/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "add_value-023f0a3760b3.tar.gz",
+ "archive_sha256": "e653780148365b3b78aea8488adf435ff4f2fa812d8c03ce7b575c314df093c8",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "587702a87f0b08db67688744611bde0e138ef0db9bb6ee5b17536d67f27d8848",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "2f394745a82cb251560b703da69ff7e66f2bcf8cd265c0d7401c2b09c0d52cc7",
+  "fixedValueColumn.pl": "9c8af7a0cd90c5fec4a4465632d806036b51006c066467a2f7f2c8b0ade91850",
+  "fixedValueColumn.xml": "a3ea5595154f29f0ad057579d92ffd13e43d6f022031be7433bae54f6a10d348",
+  "test-data/1.bed": "806422b92657d4312e98a130380cdc1ba04702c3e451c2c3d7a2259b983dd744",
+  "test-data/eq-addvalue.dat": "d91b82b013d719d87d212a40e4b27cd75d1b2e923a0e4e2c5cb5cd3eab08dbe3"
+ }
+}

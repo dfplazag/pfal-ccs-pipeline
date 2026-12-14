@@ -1,0 +1,31 @@
+{
+ "out_opts": [
+  "ignore_nas",
+  "output_headers_row"
+ ],
+ "precision": "6",
+ "singtabop": {
+  "use_type": "single",
+  "__current_case__": 0,
+  "input": "<connected>",
+  "col_row_names": [
+   "has_col_names",
+   "has_row_names"
+  ],
+  "adv": {
+   "header": null,
+   "nrows": null,
+   "skipfooter": null,
+   "skip_blank_lines": true
+  },
+  "user": {
+   "mode": "matrixapply",
+   "__current_case__": 3,
+   "matrixapply_func": {
+    "vector_op": "count",
+    "__current_case__": 4
+   },
+   "dimension": "0"
+  }
+ }
+}

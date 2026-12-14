@@ -1,0 +1,3 @@
+{
+ "cmd": "revseq -sequence 'input1.dat' -outseq 'out_file1.dat' -reverse yes -complement yes -osformat2 fasta -auto"
+}

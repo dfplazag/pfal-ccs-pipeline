@@ -1,0 +1,11 @@
+{
+ "adv_opts": {
+  "adv_opts_selector": "advanced",
+  "__current_case__": 1,
+  "column_start": "1",
+  "column_end": "1"
+ },
+ "ignore_case": true,
+ "infile": "<connected>",
+ "is_numeric": false
+}

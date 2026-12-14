@@ -1,0 +1,88 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/tools/__init__.py lines 4086-4169
+# Topic: DatabaseOperationTool base (input state requirements)
+# Full-file sha256: f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af
+# ---8<---
+class DatabaseOperationTool(Tool):
+    default_tool_action = ModelOperationToolAction
+    require_terminal_states = True
+    require_dataset_ok = True
+    tool_type_local = True
+    require_terminal_or_paused_states = False
+
+    @property
+    def valid_input_states(self):
+        if self.require_dataset_ok:
+            return (model.Dataset.states.OK,)
+        elif self.require_terminal_states:
+            return model.Dataset.terminal_states
+        elif self.require_terminal_or_paused_states:
+            return model.Dataset.terminal_states or model.Dataset.states.PAUSED
+        else:
+            return model.Dataset.valid_input_states
+
+    @property
+    def allow_errored_inputs(self):
+        return not self.require_dataset_ok
+
+    def check_inputs_ready(self, input_datasets, input_dataset_collections, security):
+        def check_dataset_state(input_key, state):
+            if self.require_terminal_states and state in model.Dataset.non_ready_states:
+                raise ToolInputsNotReadyException("An input dataset is pending.")
+
+            if state == model.Dataset.states.PAUSED and not self.require_terminal_or_paused_states:
+                raise ToolInputsNotReadyException(f"Input '{input_key}' is paused; the file is not yet available.")
+
+            if self.require_dataset_ok:
+                if state != model.Dataset.states.OK:
+                    # TODO: frontend component should intercept and point to problematic input
+                    raise ToolInputsNotOKException(
+                        f"Tool requires inputs to be in valid state, but dataset with hid {input_dataset.hid} is in state '{input_dataset.state}'",
+                        src="hda",
+                        id=input_dataset.id,
+                        input_name=input_key,
+                    )
+
+        for input_key, input_dataset in input_datasets.items():
+            if input_dataset:
+                # None is a possible input for optional inputs
+                check_dataset_state(input_key, input_dataset.state)
+
+        for input_key, input_dataset_collection_pairs in input_dataset_collections.items():
+            for input_dataset_collection, _ in input_dataset_collection_pairs:
+                if not input_dataset_collection.collection.populated_optimized:
+                    raise ToolInputsNotReadyException("An input collection is not populated.")
+
+            summary = input_dataset_collection.collection.dataset_states_and_extensions_summary
+            states = summary.states
+            for state in states.keys():
+                check_dataset_state(input_key, state)
+
+    def _check_output_count(self, count: int) -> None:
+        max_outputs = self.app.config.max_discovered_files
+        if max_outputs is not None and count > max_outputs:
+            raise exceptions.RequestParameterInvalidException(
+                f"{self.name} would create {count} datasets, "
+                f"more than the maximum number ({max_outputs}) of output datasets"
+            )
+
+    def _add_datasets_to_history(self, history, elements, datasets_visible=False):
+        for element_object in elements:
+            if getattr(element_object, "history_content_type", None) == "dataset":
+                element_object.visible = datasets_visible
+                history.stage_addition(element_object)
+
+    @staticmethod
+    def _read_text_file_lines(path: str, size_hint: int = 10000000) -> list[str]:
+        try:
+            with open(path) as fh:
+                return fh.readlines(size_hint)
+        except UnicodeDecodeError:
+            raise exceptions.MessageException("Please provide the file as valid UTF-8.")
+
+    def produce_outputs(self, trans: "ProvidesUserContext", out_data, output_collections, incoming, history, **kwds):
+        return self._outputs_dict()
+
+    def _outputs_dict(self):
+        return {}
+
+

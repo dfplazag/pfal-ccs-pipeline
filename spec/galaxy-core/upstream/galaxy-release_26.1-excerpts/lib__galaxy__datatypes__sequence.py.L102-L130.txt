@@ -1,0 +1,33 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/datatypes/sequence.py lines 102-130
+# Topic: Sequence.set_meta
+# Full-file sha256: 45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628
+# ---8<---
+class Sequence(data.Text):
+    """Class describing a sequence"""
+
+    edam_data = "data_2044"
+
+    MetadataElement(
+        name="sequences", default=0, desc="Number of sequences", readonly=True, visible=False, optional=True, no_value=0
+    )
+
+    def set_meta(self, dataset: DatasetProtocol, overwrite: bool = True, **kwd) -> None:
+        """
+        Set the number of sequences and the number of data lines in dataset.
+        """
+        data_lines = 0
+        sequences = 0
+        with compression_utils.get_fileobj(dataset.get_file_name()) as fh:
+            for line in iter_start_of_line(fh, 1):
+                line = line.strip()
+                if line and line.startswith("#"):
+                    # We don't count comment lines for sequence data types
+                    continue
+                if line and line.startswith(">"):
+                    sequences += 1
+                    data_lines += 1
+                else:
+                    data_lines += 1
+            dataset.metadata.data_lines = data_lines
+            dataset.metadata.sequences = sequences
+

@@ -1,0 +1,40 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/model/__init__.py lines 6441-6476
+# Topic: HistoryDatasetAssociation.copy (shares file, copies metadata, new_name)
+# Full-file sha256: 1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff
+# ---8<---
+    def copy(self, parent_id=None, copy_tags=None, flush=True, copy_hid=True, new_name=None):
+        """
+        Create a copy of this HDA.
+        """
+        if self.id is not None and self.state in Dataset.swappable_states:
+            self._lock_source_of_copy()
+        hid = None
+        if copy_hid:
+            hid = self.hid
+        hda = HistoryDatasetAssociation(
+            hid=hid,
+            name=new_name or self.name,
+            info=self.info,
+            blurb=self.blurb,
+            peek=self.peek,
+            tool_version=self.tool_version,
+            extension=self.extension,
+            dbkey=self.dbkey,
+            dataset=self.dataset,
+            visible=self.visible,
+            deleted=self.deleted,
+            parent_id=parent_id,
+            copied_from_history_dataset_association=self,
+            flush=False,
+        )
+        # update init non-keywords as well
+        hda.purged = self.purged
+
+        hda.copy_tags_to(copy_tags)
+        session = required_object_session(self)
+        session.add(hda)
+        hda.metadata = self.metadata
+        if flush:
+            session.commit()
+        return hda
+

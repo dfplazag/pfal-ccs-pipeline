@@ -1,0 +1,43 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "bgruening",
+ "name": "split_file_on_column",
+ "changeset_revision": "ff2a81aa3f08",
+ "changeset_node": "ff2a81aa3f086739f44fff516a2566c90821c65b",
+ "changeset_local_rev": 6,
+ "changeset_date": "2022-07-19 13:25 +0000",
+ "changeset_description": "planemo upload for repository https://github.com/bgruening/galaxytools/tree/master/tools/text_processing/split_file_on_column commit 6a2deb2f38472a2845123bd54e73b6bd115b3a0b",
+ "upstream_source": {
+  "repository": "https://github.com/bgruening/galaxytools/tree/master/tools/text_processing/split_file_on_column",
+  "commit": "6a2deb2f38472a2845123bd54e73b6bd115b3a0b"
+ },
+ "toolshed_repository_api": {
+  "id": "0553ecd37c1a703b",
+  "remote_repository_url": "https://github.com/bgruening/galaxytools/tree/master/tools/text_processing/split_file_on_column",
+  "homepage_url": null,
+  "description": "Split a file on a specific column."
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "ff2a81aa3f08",
+  "date": "2022-07-19 13:25 +0000"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/bgruening/split_file_on_column/archive/ff2a81aa3f08.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/bgruening/split_file_on_column (Mercurial wire protocol, anonymous) then hg archive -r ff2a81aa3f08 -t tgz --prefix split_file_on_column-ff2a81aa3f08/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "split_file_on_column-ff2a81aa3f08.tar.gz",
+ "archive_sha256": "27a709f06c20f96ed4880df43c37f05f53b4d5ec3faff6af4fc1088c658e96e3",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "1ed13df20c25f613497a44c840faa6270a4de327178c26194321ef49baf9b48f",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "0fbddf1fdaa684058d921c8d4c746a65f463feaa52ab805e98c7aa4962833b0f",
+  "split_file_on_column.xml": "e14851dec6138a723169d497979d2ba3d449cccaa09040504d66265a5499fbfa",
+  "test-data/5cols-unsorted-with-header.tabular": "f57087a81f4ed1fe0d51fdfbc65346ccfe915017615806b19c9a39f929c6c573",
+  "test-data/5cols-unsorted.tabular": "93463d612e58e0c80c1a9e7d85008b90cc8399f7cd4ae0c69500a5de480c5090",
+  "test-data/5cols-with-header.tabular": "115e181a9789e4b1853ae44d63aa89ccfdba66058e93c20cb63345a1545caa4b",
+  "test-data/5cols.tabular": "3c7b71332bfea789a79414025ee11aaee62bae954ddaf371dcb6876036b9c7e0",
+  "static/images/split_by_group.svg": "ab35201b4b4f6fe6073133df80c967fcc31a7cc8330d4e5cd0fc210d06798f16"
+ }
+}

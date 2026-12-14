@@ -1,0 +1,6 @@
+{
+ "complement": "yes",
+ "input1": "<connected>",
+ "out_format1": "fasta",
+ "reverse": "yes"
+}

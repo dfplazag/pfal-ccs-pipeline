@@ -1,0 +1,6 @@
+# Build context = project root; only the crate sources are needed.
+*
+!rust/Cargo.toml
+!rust/Cargo.lock
+!rust/src
+!rust/src/**

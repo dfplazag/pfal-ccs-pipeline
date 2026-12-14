@@ -1,0 +1,3 @@
+{
+ "cmd": "blastn -query 'query.dat' -subject 'subject.dat' -task 'blastn-short' -evalue '0.001' -out 'outputs/output1' -outfmt 6 -num_threads \"${GALAXY_SLOTS:-8}\" -strand both -dust no -max_target_seqs '1000000' -perc_identity '95.0' -ungapped -qcov_hsp_perc '100.0'"
+}

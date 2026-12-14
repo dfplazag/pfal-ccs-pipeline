@@ -1,0 +1,104 @@
+{
+  "owner": "iuc",
+  "name": "iedb_api",
+  "tool_shed": "toolshed.g2.bx.psu.edu",
+  "tools_used_from_repo": [
+    "iedb_api 2.15.2"
+  ],
+  "changeset_revision": "7ed6dda64a81",
+  "changeset_node": "7ed6dda64a811c30b2e1d9106578f2498f3380ce",
+  "numeric_revision": 4,
+  "changeset_date": "2021-02-13 00:06 +0000",
+  "changeset_description": "\"planemo upload for repository https://github.com/galaxyproject/tools-iuc/tree/master/tools/iedb_api commit 6aeacd9ee8abb962fd7037cc374598caa87e63b3\"",
+  "upstream_source": {
+    "repository_url": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/iedb_api",
+    "commit": "6aeacd9ee8abb962fd7037cc374598caa87e63b3",
+    "note": "commit taken from the planemo upload message of the Tool Shed changeset"
+  },
+  "requested_archive_url": "https://toolshed.g2.bx.psu.edu/repos/iuc/iedb_api/archive/7ed6dda64a81.tar.gz",
+  "requested_archive_result": "HTTP 403 Forbidden (\"Authentication is required to access this page\") on 2026-12-13; /raw-file/ and /file/ hgweb endpoints also 403",
+  "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/iuc/iedb_api  (official Tool Shed Mercurial endpoint, anonymous) ; hg archive -r 7ed6dda64a81 -t tgz --prefix iedb_api-7ed6dda64a81/ iedb_api-7ed6dda64a81.tar.gz",
+  "mercurial_version": "7.2.6 (PyPI, isolated venv in scratchpad)",
+  "archive_file": "iedb_api-7ed6dda64a81.tar.gz",
+  "archive_sha256": "f84043e8ceb1ab1fd610c69aa917f40a5b33c9d540807b66f1412f83ef2ba6c0",
+  "archive_size_bytes": 784130,
+  "archive_note": "Archive generated locally by `hg archive` from the official Tool Shed repo at the pinned changeset; bytes are not those served by the Tool Shed /archive/ endpoint (which now requires login). Use tree_sha256 / per-file sha256 to verify content.",
+  "extracted_to": "src/iedb_api-7ed6dda64a81/",
+  "tree_sha256": "fa0f315d5f4c0e6debc52fc0def45c67b7125eb6495b85eacb97ec3dc802a5fe",
+  "tree_sha256_definition": "sha256 over sorted lines \"<relpath>\\0<sha256(file)>\\n\" for every file under src/<name>-<changeset>/ (includes .hg_archival.txt)",
+  "file_count": 13,
+  "files": [
+    {
+      "path": ".hg_archival.txt",
+      "sha256": "9385609e5e33dc8c7d5f3058c659ca0d68024d91b574ebe4f6c03364e75bae9b",
+      "size": 172
+    },
+    {
+      "path": "iedb_api.py",
+      "sha256": "a4ecab3e558e07de1fb0246266f3fa438b44d401ada48dc0e2dd656403bceeae",
+      "size": 14074
+    },
+    {
+      "path": "iedb_api.xml",
+      "sha256": "f0f492738d205d8670b51d73fdddb4dd3e2a342d3411b71bf6d3ee20ab65237b",
+      "size": 22178
+    },
+    {
+      "path": "static/images/IEDB_Workflow_QueryTabular.png",
+      "sha256": "fec8531a014d24b0e85f96574f195e71c1ab4942917a937c1a565d88e4368b23",
+      "size": 309092
+    },
+    {
+      "path": "static/images/IEDB_Workflow_TextProcessing.png",
+      "sha256": "45cfce412fada4dcf4f10b9a033d6a15118778eeed73b524be8cbc7d1291f840",
+      "size": 361311
+    },
+    {
+      "path": "static/images/IEDB_formatted_alleles.png",
+      "sha256": "eb5299ae53cdfbcfb90bd3cbc2d2306a7c49ff68c79ea54efaeea1a424106381",
+      "size": 13179
+    },
+    {
+      "path": "static/images/TextProcessingConversion.png",
+      "sha256": "0c6ebefa9ff4ebf7c2d62aaa13952d44f85b85fd2ec9a0141ee279fb3ee37358",
+      "size": 93568
+    },
+    {
+      "path": "static/images/seq2HLA_ClassI.HLAgenotype4digits.png",
+      "sha256": "93a1767b99cf86eb2f4433da421bed0dff5df686c70fbe786fdb0027028cc349",
+      "size": 27316
+    },
+    {
+      "path": "test-data/alleles.tsv",
+      "sha256": "7d0ac88337a34f8b7a650d6aaab93deba0e1bbafcd88956699d25e3c6bb5c808",
+      "size": 24
+    },
+    {
+      "path": "test-data/alleles_len.tsv",
+      "sha256": "9a1e51ae859ea9e23dc55cd13b029702138802f3dd2083f13075481d03c1124a",
+      "size": 29
+    },
+    {
+      "path": "test-data/bcell.fa",
+      "sha256": "ce235c2c0e34823e3e123f341d61921041a6c1eec2dff3ffbc531eeda0078132",
+      "size": 126
+    },
+    {
+      "path": "test-data/seqs.fa",
+      "sha256": "dd8eb477e0009007a6bc3e48fbdfe7df0e0b53cc20d41e74039ea7db9fcae212",
+      "size": 76
+    },
+    {
+      "path": "test-data/seqs.tsv",
+      "sha256": "10084e860f32f1b5e98c185faeed7d77bccefec839c1ce9ac7b5c423d9c008b5",
+      "size": 81
+    }
+  ],
+  "tool_shed_tip_at_retrieval": {
+    "numeric_revision": 6,
+    "node": "8c6526a46319b6cb5ba536ecccc330dec99bfd25",
+    "date": "2025-11-23 16:19 +0000"
+  },
+  "retrieved_at": "2026-12-13T21:22:14Z",
+  "executed": "nothing from this repository was executed"
+}

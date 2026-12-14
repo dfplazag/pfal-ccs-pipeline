@@ -1,0 +1,21 @@
+{
+ "what": "Selected source files of the conda/PyPI requirement galaxy_sequence_utils 1.1.5 (provides gx-fastq-to-fasta). Reference only; not executed.",
+ "source_url": "https://files.pythonhosted.org/packages/f9/f2/39a48c3cc1635e4086a743c80f782bb216f069316437028d909448c2356a/galaxy_sequence_utils-1.1.5.tar.gz",
+ "source_sha256": "c32bd91f6ff11ad6e8b62f8de309d695ef5c33a782afbf5122c1db7144ef1162",
+ "pypi_listed_sha256": "c32bd91f6ff11ad6e8b62f8de309d695ef5c33a782afbf5122c1db7144ef1162",
+ "retrieved_on": "2026-12-13",
+ "license": "AFL-3.0 (see LICENSE)",
+ "files_sha256": {
+  "LICENSE": "9a0df9d6788d5e9ccd99aee762a3cb3476beb8d146d09416ef2bc442f65c39a8",
+  "PKG-INFO": "4ed921e0f529e9421571c0c4920c88ec1496ec5fd68d8007b0934d06f814d119",
+  "setup.py": "a4367d20a896ceee7ad5bbd61eddbc7b859ad4cf3677accca7534d9a11529a54",
+  "galaxy_utils/__init__.py": "b5b0e88a4cd312e030d4e1073291f37959f3ec77dce60968dd11488ef4d91834",
+  "galaxy_utils/sequence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "galaxy_utils/sequence/fasta.py": "040dce016d7e4b14db8842892489aaa0cec4dff95fbc1c33f0d6e9dfb7a61f14",
+  "galaxy_utils/sequence/fastq.py": "a95946d91a5e9c33267016a8041a3de2596c4a056b0d8c38368ec0ffa125528d",
+  "galaxy_utils/sequence/sequence.py": "de5cec8618b60c70c3fa2709f81af48f0b03de68a9ffa17d215442b7f3c24d0d",
+  "galaxy_utils/sequence/transform.py": "558d86861ef11f11916346b0723d0c153e63c3129e88a91098cea9a5f68f4c2c",
+  "galaxy_utils/sequence/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "galaxy_utils/sequence/scripts/fastq_to_fasta.py": "062a450a1ad85b81c4a670580b699935d480cd1da7b3f2252a99718c968086c1"
+ }
+}

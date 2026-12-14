@@ -1,0 +1,2 @@
+New DB title:  Just 3 human mRNA sequences
+Sequence type: Nucleotide

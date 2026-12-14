@@ -1,0 +1,43 @@
+{
+ "tool_id": "__RELABEL_FROM_FILE__",
+ "pinned_versions_in_ga": [
+  "1.1.0"
+ ],
+ "n_steps": 1,
+ "n_distinct_parameter_sets": 1,
+ "parameter_sets": [
+  {
+   "params": {
+    "how": {
+     "how_select": "tabular",
+     "__current_case__": 1,
+     "labels": "<connected>",
+     "strict": false
+    },
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf1",
+     "step": 2,
+     "label": null,
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "how|labels",
+       "from": [
+        "1.output"
+       ]
+      },
+      {
+       "input": "input",
+       "from": [
+        "0.output"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

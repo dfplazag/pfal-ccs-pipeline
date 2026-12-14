@@ -1,0 +1,17 @@
+[package]
+name = "pgt"
+version = "0.1.0"
+edition = "2021"
+description = "Byte-faithful reimplementation of the Galaxy text-processing tools used by the STAR_protocols_multiantigen_Pfalciparum workflows"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = "2"
+
+[profile.release]
+opt-level = 3

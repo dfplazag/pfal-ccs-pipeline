@@ -1,0 +1,13 @@
+{
+ "dedup": true,
+ "header_criteria": {
+  "header_criteria_select": "",
+  "__current_case__": 0
+ },
+ "input": "<connected>",
+ "output_discarded": false,
+ "sequence_criteria": {
+  "sequence_criteria_select": "",
+  "__current_case__": 0
+ }
+}

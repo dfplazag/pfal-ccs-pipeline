@@ -1,0 +1,492 @@
+{
+ "tool_id": "cat1",
+ "pinned_versions_in_ga": [
+  "1.0.0"
+ ],
+ "n_steps": 12,
+ "n_distinct_parameter_sets": 4,
+ "parameter_sets": [
+  {
+   "params": {
+    "input1": "<connected>",
+    "queries": [
+     {
+      "__index__": 0,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 1,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 2,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 3,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 4,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 5,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 6,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 7,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 8,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 9,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 10,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 11,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 12,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 13,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 14,
+      "input2": "<connected>"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 126,
+     "label": "msp2_All_PCR_products",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "118.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "111.output"
+       ]
+      },
+      {
+       "input": "queries_1|input2",
+       "from": [
+        "110.output"
+       ]
+      },
+      {
+       "input": "queries_2|input2",
+       "from": [
+        "107.output"
+       ]
+      },
+      {
+       "input": "queries_3|input2",
+       "from": [
+        "119.output"
+       ]
+      },
+      {
+       "input": "queries_4|input2",
+       "from": [
+        "117.output"
+       ]
+      },
+      {
+       "input": "queries_5|input2",
+       "from": [
+        "114.output"
+       ]
+      },
+      {
+       "input": "queries_6|input2",
+       "from": [
+        "108.output"
+       ]
+      },
+      {
+       "input": "queries_7|input2",
+       "from": [
+        "112.output"
+       ]
+      },
+      {
+       "input": "queries_8|input2",
+       "from": [
+        "105.output"
+       ]
+      },
+      {
+       "input": "queries_9|input2",
+       "from": [
+        "106.output"
+       ]
+      },
+      {
+       "input": "queries_10|input2",
+       "from": [
+        "113.output"
+       ]
+      },
+      {
+       "input": "queries_11|input2",
+       "from": [
+        "109.output"
+       ]
+      },
+      {
+       "input": "queries_12|input2",
+       "from": [
+        "120.output"
+       ]
+      },
+      {
+       "input": "queries_13|input2",
+       "from": [
+        "115.output"
+       ]
+      },
+      {
+       "input": "queries_14|input2",
+       "from": [
+        "116.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input1": "<connected>",
+    "queries": [
+     {
+      "__index__": 0,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 1,
+      "input2": "<connected>"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 128,
+     "label": "All_msp1_PCR_products",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "122.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "123.output"
+       ]
+      },
+      {
+       "input": "queries_1|input2",
+       "from": [
+        "124.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input1": "<connected>",
+    "queries": [
+     {
+      "__index__": 0,
+      "input2": "<connected>"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 165,
+     "label": "csp_fasta_pre_MAFFT_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "5.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "161.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 302,
+     "label": "glurp_fasta_pre_MAFFT_GNF_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "294.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "6.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 307,
+     "label": "msp1_fasta_pre_MAFFT_K1_MAD20_RO33_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "303.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "7.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 311,
+     "label": "msp1_fasta_pre_MAFFT_K1_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "306.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "7.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 314,
+     "label": "msp1_fasta_pre_MAFFT_RO33_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "310.discarded"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "7.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 315,
+     "label": "msp1_fasta_pre_MAFFT_MAD20_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "310.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "7.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 386,
+     "label": "msp2_fasta_pre_MAFFT_FC27_IC_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "380.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "8.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 391,
+     "label": "msp2_fasta_pre_MAFFT_FC27_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "385.output"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "8.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 392,
+     "label": "msp2_fasta_pre_MAFFT_IC_w_root",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "385.discarded"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "8.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input1": "<connected>",
+    "queries": [
+     {
+      "__index__": 0,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 1,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 2,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 3,
+      "input2": "<connected>"
+     },
+     {
+      "__index__": 4,
+      "input2": "<connected>"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 304,
+     "label": "msp2_concatenates_reads_where_lenght_diff_query_subject_equals_1_2_3_minus_1_2_3",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "301.out_file1"
+       ]
+      },
+      {
+       "input": "queries_0|input2",
+       "from": [
+        "299.out_file1"
+       ]
+      },
+      {
+       "input": "queries_1|input2",
+       "from": [
+        "297.out_file1"
+       ]
+      },
+      {
+       "input": "queries_2|input2",
+       "from": [
+        "298.out_file1"
+       ]
+      },
+      {
+       "input": "queries_3|input2",
+       "from": [
+        "300.out_file1"
+       ]
+      },
+      {
+       "input": "queries_4|input2",
+       "from": [
+        "296.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "column1": "5",
+ "column2": "40",
+ "empty_string_filler": "0",
+ "header": false,
+ "ignore_case": false,
+ "infile1": "<connected>",
+ "infile2": "<connected>",
+ "jointype": " "
+}

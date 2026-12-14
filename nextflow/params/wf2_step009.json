@@ -1,0 +1,5 @@
+{
+ "cond": "c2>=@@READ_COUNT_THRESHOLD@@",
+ "header_lines": "0",
+ "input": "<connected>"
+}

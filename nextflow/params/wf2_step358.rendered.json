@@ -1,0 +1,3 @@
+{
+ "cmd": "transeq -sequence 'input1.dat' -outseq 'out_file1.dat' -frame 1 -table 0 -trim yes -clean yes -alternative no -osformat2 'fasta' -auto"
+}

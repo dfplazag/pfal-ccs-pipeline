@@ -1,0 +1,9 @@
+{
+ "input1": "<connected>",
+ "queries": [
+  {
+   "__index__": 0,
+   "input2": "<connected>"
+  }
+ ]
+}

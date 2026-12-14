@@ -1,0 +1,48 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "iuc",
+ "name": "collection_column_join",
+ "changeset_revision": "3ddd99c7efee",
+ "changeset_node": "3ddd99c7efeed83cc628336e7f038602a44f62b3",
+ "changeset_local_rev": 5,
+ "changeset_date": "2021-07-28 19:45 +0000",
+ "changeset_description": "\"planemo upload for repository https://github.com/galaxyproject/tools-iuc/tree/master/tools/collection_column_join commit 485fa52d23ca015fc2d5e03791849469ce73ef50\"",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/collection_column_join",
+  "commit": "485fa52d23ca015fc2d5e03791849469ce73ef50"
+ },
+ "toolshed_repository_api": {
+  "id": "cdebb50b70071b69",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-iuc/tree/main/tools/collection_column_join",
+  "homepage_url": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/collection_column_join",
+  "description": "Column Join on Collections"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "17a12488df9f",
+  "date": "2026-12-10 09:45 +0000"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/iuc/collection_column_join/archive/3ddd99c7efee.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/iuc/collection_column_join (Mercurial wire protocol, anonymous) then hg archive -r 3ddd99c7efee -t tgz --prefix collection_column_join-3ddd99c7efee/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "collection_column_join-3ddd99c7efee.tar.gz",
+ "archive_sha256": "b10444fdcf23b79c3c0055a3edcfed4dcbec52b8b7c6042af164ef32fc2ef13b",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "bbcd14d64fa587c20f72bcce5a95a5c657aa3a8bbb91374c044be5eef3beddfa",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "797ce274d7b53945b3be882da986970a3107fa9e5700e94f587e11dfcad42264",
+  "collection_column_join.xml": "b67c42291439cb0a6d940e8dd4d2c8bb39a49f07551f8cd34d268f40ec12afb3",
+  "test-data/in_1.tabular": "3de898b2ba6e00a89b9f88df70eec7f2863732c163e1a7f59bc61d724b0af5da",
+  "test-data/in_1_headerless.tabular": "c33785933ab3637678f68a8a15134e3592bf2426b1d391dfe65bf80e50efd9b0",
+  "test-data/in_2.tabular": "a11680a107ffe3e8909d99419b19b1186696dbff7316375622f399c81b9ab8fb",
+  "test-data/in_2_headerless.tabular": "c460e68e0093639a53112c7d9285a7edcfe589fa4e13baed26b87f991e3036b0",
+  "test-data/in_3.tabular": "13f00200b0a8c22210427d073561b1a319123ee59eb9f85ff34e3240b065aa44",
+  "test-data/in_3_headerless.tabular": "2ad9b495834c596bb394b13c375304d7aea59348fb801b5f94dfa7bee18808ab",
+  "test-data/out_1.tabular": "a4cbe3afa6f4bf96ab0a137fe4673212775c740ad9e2c5be68b292fd20d6e5fe",
+  "test-data/out_2.tabular": "b7af15e6c09d90dd73bb38f254dc9cda8c89bdabdd47a5131eb0d6ab687a87c4",
+  "test-data/out_3.tabular": "623f780972d273125d29277000b9c246ee2f362d447b6bfd2672153995dce9a9",
+  "test-data/out_4.tabular": "cc3a5a7352da32e2f5a5aee72d3d2c56337f4280584bb0292cf0b6fbbb127f0e"
+ }
+}

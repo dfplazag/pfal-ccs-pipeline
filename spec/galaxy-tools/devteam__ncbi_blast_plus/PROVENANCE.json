@@ -1,0 +1,38 @@
+{
+  "owner": "devteam",
+  "name": "ncbi_blast_plus",
+  "tool_shed": "toolshed.g2.bx.psu.edu",
+  "tools_used_from_repo": [
+    "ncbi_blastn_wrapper 2.16.0+galaxy0"
+  ],
+  "changeset_revision": "fc35ffc8c548",
+  "changeset_node": "fc35ffc8c548d4971f03c5881c150af8f7eff8d0",
+  "numeric_revision": 36,
+  "changeset_date": "2025-03-26 16:47 +0000",
+  "changeset_description": "planemo upload for repository https://github.com/peterjc/galaxy_blast/tree/master/tools/ncbi_blast_plus commit eb397ba9bd3d2f3db13757f3bce094a89c4de9b3",
+  "upstream_source": {
+    "repository_url": "https://github.com/peterjc/galaxy_blast/tree/master/tools/ncbi_blast_plus",
+    "commit": "eb397ba9bd3d2f3db13757f3bce094a89c4de9b3",
+    "note": "commit taken from the planemo upload message of the Tool Shed changeset"
+  },
+  "requested_archive_url": "https://toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/archive/fc35ffc8c548.tar.gz",
+  "requested_archive_result": "HTTP 403 Forbidden (\"Authentication is required to access this page\") on 2026-12-13; /raw-file/ and /file/ hgweb endpoints also 403",
+  "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus  (official Tool Shed Mercurial endpoint, anonymous) ; hg archive -r fc35ffc8c548 -t tgz --prefix ncbi_blast_plus-fc35ffc8c548/ ncbi_blast_plus-fc35ffc8c548.tar.gz",
+  "mercurial_version": "7.2.6 (PyPI, isolated venv in scratchpad)",
+  "archive_file": "ncbi_blast_plus-fc35ffc8c548.tar.gz",
+  "archive_sha256": "66c39993f71b1eddf8fac37e21301019c1cbcb38ac26f8c78187da69e9bf8c57",
+  "archive_size_bytes": 338814,
+  "archive_note": "Archive generated locally by `hg archive` from the official Tool Shed repo at the pinned changeset; bytes are not those served by the Tool Shed /archive/ endpoint (which now requires login). Use tree_sha256 / per-file sha256 to verify content.",
+  "extracted_to": "src/ncbi_blast_plus-fc35ffc8c548/",
+  "tree_sha256": "93e7a93d06905d52d00f02088a65879066f393ebfc9c1f8352b50834fd5abca6",
+  "tree_sha256_definition": "sha256 over sorted lines \"<relpath>\\0<sha256(file)>\\n\" for every file under src/<name>-<changeset>/ (includes .hg_archival.txt)",
+  "file_count": 140,
+  "files": "omitted (>40 files); see tree_sha256",
+  "tool_shed_tip_at_retrieval": {
+    "numeric_revision": 38,
+    "node": "71a9b71a2fa1ee266d9c8d4c8d3d077f35b8820d",
+    "date": "2026-11-03 13:21 +0000"
+  },
+  "retrieved_at": "2026-12-13T21:22:14Z",
+  "executed": "nothing from this repository was executed"
+}

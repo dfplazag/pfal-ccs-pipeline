@@ -1,0 +1,26 @@
+{
+ "out_opts": null,
+ "precision": "6",
+ "singtabop": {
+  "use_type": "single",
+  "__current_case__": 0,
+  "input": "<connected>",
+  "col_row_names": null,
+  "adv": {
+   "header": null,
+   "nrows": null,
+   "skipfooter": null,
+   "skip_blank_lines": true
+  },
+  "user": {
+   "mode": "select",
+   "__current_case__": 1,
+   "select_cols_wanted": "1:35",
+   "select_rows_wanted": "",
+   "select_keepdupe": [
+    "select_cols_keepdupe",
+    "select_rows_keepdupe"
+   ]
+  }
+ }
+}

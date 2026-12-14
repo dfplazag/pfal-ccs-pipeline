@@ -1,0 +1,20 @@
+{
+ "prediction": {
+  "tool": "mhcii",
+  "__current_case__": 1,
+  "method": "recommended",
+  "alleles": {
+   "allelesrc": "entry",
+   "__current_case__": 1,
+   "allele_text": "DRB1*03:01 DRB1*07:01 DRB1*15:01 DRB3*01:01 DRB3*02:02 DRB4*01:01 DRB5*01:01"
+  },
+  "lengths": [
+   "15"
+  ]
+ },
+ "sequence": {
+  "seqsrc": "fasta",
+  "__current_case__": 0,
+  "seq_fasta": "<connected>"
+ }
+}

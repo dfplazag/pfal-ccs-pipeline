@@ -1,0 +1,23 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/datatypes/sequence.py lines 892-910
+# Topic: Fastq / FastqSanger classes
+# Full-file sha256: 45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628
+# ---8<---
+class Fastq(BaseFastq):
+    """Class representing a generic FASTQ sequence"""
+
+    edam_format = "format_1930"
+    file_ext = "fastq"
+
+
+class FastqSanger(Fastq):
+    """Class representing a FASTQ sequence (the Sanger variant)
+
+    phred scored quality values 0:50 represented by ASCII 33:83
+    """
+
+    edam_format = "format_1932"
+    file_ext = "fastqsanger"
+    bases_regexp = re.compile("^[NGTAC]*$", re.IGNORECASE)
+
+    @staticmethod
+    def quality_check(lines: Iterable) -> bool:

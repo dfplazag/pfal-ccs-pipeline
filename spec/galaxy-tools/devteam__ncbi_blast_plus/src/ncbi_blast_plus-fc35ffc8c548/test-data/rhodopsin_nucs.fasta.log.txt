@@ -1,0 +1,2 @@
+New DB title:  Rhodopsin nucleotides
+Sequence type: Nucleotide

@@ -1,0 +1,36 @@
+{
+ "adv_opts": {
+  "adv_opts_selector": "advanced",
+  "__current_case__": 1,
+  "filter_query": false,
+  "strand": "-strand both",
+  "max_hits": "1000000",
+  "max_hsps": null,
+  "identity_cutoff": "95.0",
+  "word_size": null,
+  "ungapped": true,
+  "parse_deflines": false,
+  "adv_optional_id_files_opts": {
+   "adv_optional_id_files_opts_selector": "none",
+   "__current_case__": 0
+  },
+  "qcov_hsp_perc": "100.0",
+  "window_size": null,
+  "gapopen": null,
+  "gapextend": null
+ },
+ "blast_type": "blastn-short",
+ "db_opts": {
+  "db_opts_selector": "file",
+  "__current_case__": 2,
+  "database": "",
+  "histdb": "",
+  "subject": "<connected>"
+ },
+ "evalue_cutoff": "0.001",
+ "output": {
+  "out_format": "6",
+  "__current_case__": 0
+ },
+ "query": "<connected>"
+}

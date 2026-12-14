@@ -1,0 +1,49 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "devteam",
+ "name": "fastqtofasta",
+ "changeset_revision": "ac3fed111eb6",
+ "changeset_node": "ac3fed111eb6f768e6c8149425928df87c55d4d9",
+ "changeset_local_rev": 5,
+ "changeset_date": "2024-10-04 10:35 +0000",
+ "changeset_description": "planemo upload for repository https://github.com/galaxyproject/tools-iuc/tree/master/tool_collections/galaxy_sequence_utils/fastqtofasta commit bb5df9e62585e12f08dfc0a9f86eec8e205b4845",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-iuc/tree/master/tool_collections/galaxy_sequence_utils/fastqtofasta",
+  "commit": "bb5df9e62585e12f08dfc0a9f86eec8e205b4845"
+ },
+ "toolshed_repository_api": {
+  "id": "0f4c16dde37c2f7d",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-iuc/tree/main/tool_collections/galaxy_sequence_utils/fastqtofasta",
+  "homepage_url": "https://github.com/galaxyproject/sequence_utils",
+  "description": "FASTQ to FASTA converter"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "5e0a8c02887c",
+  "date": "2026-10-30 15:45 +0000"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/devteam/fastqtofasta/archive/ac3fed111eb6.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/fastqtofasta (Mercurial wire protocol, anonymous) then hg archive -r ac3fed111eb6 -t tgz --prefix fastqtofasta-ac3fed111eb6/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "fastqtofasta-ac3fed111eb6.tar.gz",
+ "archive_sha256": "d4ef0ffd14f704c16ee03a93bfb4abfb1da5235e3f9122ce095e1c315b3495e3",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "e9a23fa0f216150a562ecd19da02079fdf61f6de3759bd4a90bcad499ef1b61b",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "588ec5f071ecae55c494dc4698b9091109885dffd91e705420ec73cd9e70c933",
+  "fastq_to_fasta.xml": "82819f26b3147a2a2af79cd2ff41a59a11455c35c3041546a9e9b901e6dae0d1",
+  "macros.xml": "9f1d2a901264a3c7181ca586211a448438025bea8a4790dc4f48eeb93b48f693",
+  "test-data/fastq_to_fasta_python_1.out": "7a8563d786f63595bf796b780e735ba53d33a2f74dad0590eef520447ebf67cd",
+  "test-data/fastq_to_fasta_python_2.out": "1719b656f890958cddad31ae02efa4fc877789807eb0364ba34c72fceb5da4b5",
+  "test-data/sanger_full_range_as_cssanger.fastqcssanger": "db61a11271c38637a916e89745268fe987f360295ffb54dbc642daec8efccc80",
+  "test-data/sanger_full_range_masked_N.fastqsanger": "4768c539218cf939dec590cfb23457c6aa32f30c2d71e12967b7abad5cfcfab5",
+  "test-data/sanger_full_range_masked_lowercase.fastqsanger": "3f35e2127a872d878db385f76de2c1db32a61bac775336b50ab1c6fcb9ae9535",
+  "test-data/sanger_full_range_original_sanger.fastqsanger": "daa8500ee0d0b8242c65991f4965b1ec445cf9f57565b838d3ba760e5313cb00"
+ },
+ "requirements_reference_sources": [
+  "_requirements/galaxy_sequence_utils-1.1.5"
+ ],
+ "requirements_note": "Not part of the Tool Shed changeset: upstream sources of declared requirements, saved for exact-behaviour reference; each subfolder has its own PROVENANCE.json."
+}

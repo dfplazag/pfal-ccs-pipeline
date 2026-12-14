@@ -1,0 +1,524 @@
+{
+ "repository": "https://github.com/galaxyproject/galaxy",
+ "ref": "release_26.1",
+ "commit": "e6dede47eb7a1c3866d5fec1649af8214d7b1fe9",
+ "commit_date": "2026-12-12T10:48:15+01:00",
+ "galaxy_version_in_tree": "26.1.3.dev0 (lib/galaxy/version/__init__.py: VERSION_MAJOR=26.1, VERSION_MINOR=3.dev0)",
+ "release_tags_checked": {
+  "v26.1.0": "88a871b7696ecaf243d2a8cf0bebafd109b903ea",
+  "v26.1.1": "094145bc809e0dcd8c6e7784d4ff44f8db9bfbcb",
+  "v26.1.2": "391641a4e121216de4764ffd12b8c666859460ea"
+ },
+ "tag_equivalence": "All built-in tool XML/py files listed here, matching.py and structure.py are byte-identical at v26.1.0, v26.1.2 and release_26.1 head; Tabular.set_meta is identical (tabular.py differs only in HTML peek code); output_collection_def.py differs at v26.1.0 only in default-format inheritance for <collection format_source>, not relevant to tp_split_on_column.",
+ "retrieved_on": "2026-12-13",
+ "retrieval_method": "git clone --depth 1 --branch release_26.1 --filter=blob:none --sparse (data only, nothing executed); historical blobs via GitHub REST contents API (gh api, Accept: application/vnd.github.raw)",
+ "license": "Galaxy is licensed under the Academic Free License 3.0 (https://github.com/galaxyproject/galaxy/blob/dev/LICENSE.txt)",
+ "tools": {
+  "Filter1": {
+   "pinned": "1.1.1",
+   "server_file": "tools/stats/filtering.xml (1.1.1, profile 24.2, python 3.13); 1.1.0 also loaded (filtering_1_1_0.xml, same script)"
+  },
+  "Grouping1": {
+   "pinned": "2.1.4",
+   "server_file": "tools/stats/grouping.xml (2.1.4, profile 24.2, numpy 1.15.4 + coreutils 8.31)"
+  },
+  "cat1": {
+   "pinned": "1.0.0",
+   "server_file": "tools/filters/catWrapper.xml (1.0.0, profile 24.2, coreutils 8.31)"
+  },
+  "trimmer": {
+   "pinned": "0.0.2",
+   "server_file": "tools/filters/trimmer.xml (0.0.2, python 3.8)"
+  },
+  "__EXTRACT_DATASET__": {
+   "pinned": "1.0.1",
+   "server": "1.0.2 only (lib/galaxy/tools/extract_dataset.xml); 1.0.1 not shipped -> Galaxy falls back to 1.0.2"
+  },
+  "__FILTER_EMPTY_DATASETS__": {
+   "pinned": "1.0.0",
+   "server": "1.0.0 and 1.1.0 both shipped in tool_conf.xml.sample; same Python class; behaviour identical when 'replacement' unset"
+  },
+  "__RELABEL_FROM_FILE__": {
+   "pinned": "1.1.0",
+   "server": "1.1.0"
+  }
+ },
+ "files": [
+  {
+   "path": "upstream/galaxy-release_26.1/tools/stats/filtering.xml",
+   "upstream_path": "tools/stats/filtering.xml",
+   "kind": "full copy",
+   "sha256": "6b1b917299b67fb74450e718047cfdf510dd1edd68ac7fb02df5200f4c593f85",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/stats/filtering.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/stats/filtering.py",
+   "upstream_path": "tools/stats/filtering.py",
+   "kind": "full copy",
+   "sha256": "7bfe72c21818fa32eb9616bf427978c68846c57697ce00b61309b2f52161abdf",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/stats/filtering.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/stats/filtering_1_1_0.xml",
+   "upstream_path": "tools/stats/filtering_1_1_0.xml",
+   "kind": "full copy",
+   "sha256": "bb012b01fc51a553c60fe551a7368ad5ac93d72d7db622020646d3bc356aa29c",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/stats/filtering_1_1_0.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/stats/grouping.xml",
+   "upstream_path": "tools/stats/grouping.xml",
+   "kind": "full copy",
+   "sha256": "0c043c869111373158d5a308508dd3dc5c677175318c481ffe83531cbe216663",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/stats/grouping.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/stats/grouping.py",
+   "upstream_path": "tools/stats/grouping.py",
+   "kind": "full copy",
+   "sha256": "78570ed2ce749ba5090b3f245b2a7bc8adac85d3fb65f81c83c3ed840ca5f4aa",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/stats/grouping.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/filters/catWrapper.xml",
+   "upstream_path": "tools/filters/catWrapper.xml",
+   "kind": "full copy",
+   "sha256": "c140afd2d6e197c6e70151ed7238bfc0a50b23bbfd3158d5e7f13df0d5a77dc4",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/filters/catWrapper.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/filters/trimmer.xml",
+   "upstream_path": "tools/filters/trimmer.xml",
+   "kind": "full copy",
+   "sha256": "4e961067308a9ba1d38fcde391f2bfe5b82cdcfca38cb158063f90affe067709",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/filters/trimmer.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/tools/filters/trimmer.py",
+   "upstream_path": "tools/filters/trimmer.py",
+   "kind": "full copy",
+   "sha256": "3dedd05dd544d91c93babc0cbc492a534c9ba96f21978befaa198e4eb7b826e1",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/tools/filters/trimmer.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tools/extract_dataset.xml",
+   "upstream_path": "lib/galaxy/tools/extract_dataset.xml",
+   "kind": "full copy",
+   "sha256": "329e61c86f04332eff2b9828ab0e876d78fff0b943b8f78a6b9aa4a1aa7452e4",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/extract_dataset.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tools/filter_empty_collection.xml",
+   "upstream_path": "lib/galaxy/tools/filter_empty_collection.xml",
+   "kind": "full copy",
+   "sha256": "310195bbeb647b1446cb72c6fa19f96d386e6beae733fb929bdd28986f76ee08",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/filter_empty_collection.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tools/filter_empty_collection_1.1.0.xml",
+   "upstream_path": "lib/galaxy/tools/filter_empty_collection_1.1.0.xml",
+   "kind": "full copy",
+   "sha256": "864f803ef3b200ff8d698966c376a016472abecc34d19e29901d282f67e34fb8",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/filter_empty_collection_1.1.0.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tools/relabel_from_file.xml",
+   "upstream_path": "lib/galaxy/tools/relabel_from_file.xml",
+   "kind": "full copy",
+   "sha256": "fdaa4f5b47077a69fd4b591b99a3be4144dfca6af4252ba366d44c8de0d49a32",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/relabel_from_file.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tools/model_operation_macros.xml",
+   "upstream_path": "lib/galaxy/tools/model_operation_macros.xml",
+   "kind": "full copy",
+   "sha256": "bb74abcb59acd2cd3dc42dea98e67890f9932289924bcc20b525791fecdd23a7",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/model_operation_macros.xml"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/config/sample/tool_conf.xml.sample",
+   "upstream_path": "lib/galaxy/config/sample/tool_conf.xml.sample",
+   "kind": "full copy",
+   "sha256": "5a60c75853f4103b55c5cfa3010513a8cf26de0db8de38b72222bc4840eebaf8",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/config/sample/tool_conf.xml.sample"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/datatypes/tabular.py",
+   "upstream_path": "lib/galaxy/datatypes/tabular.py",
+   "kind": "full copy",
+   "sha256": "173115a721ba3bd8dd376ab3474e3f87ec707247af0c031450233f1a3d6d6028",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/datatypes/tabular.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/model/dataset_collections/matching.py",
+   "upstream_path": "lib/galaxy/model/dataset_collections/matching.py",
+   "kind": "full copy",
+   "sha256": "0c7e1de1aa1fe09bbabcf4109cbcfb22500dd46cb197b6822d09c86bcf9266f6",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/dataset_collections/matching.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/model/dataset_collections/structure.py",
+   "upstream_path": "lib/galaxy/model/dataset_collections/structure.py",
+   "kind": "full copy",
+   "sha256": "119c5f7ee9c32c8d64d5ce33d62dc03282b4c4f52a8fa7903f835dd2c8626b12",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/dataset_collections/structure.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/tool_util/parser/output_collection_def.py",
+   "upstream_path": "lib/galaxy/tool_util/parser/output_collection_def.py",
+   "kind": "full copy",
+   "sha256": "01462e5fdd77fcf66af68950f05cacd9b1092e438463d84d8efe10b2cb9f05ee",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tool_util/parser/output_collection_def.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1/lib/galaxy/version/__init__.py",
+   "upstream_path": "lib/galaxy/version/__init__.py",
+   "kind": "full copy",
+   "sha256": "106407375b50fbbc4644481c6dfe9306fb11d4832794cbf342a75f3afa815ddf",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/version/__init__.py"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools____init__.py.L4086-L4169.txt",
+   "upstream_path": "lib/galaxy/tools/__init__.py",
+   "kind": "excerpt lines 4086-4169",
+   "topic": "DatabaseOperationTool base (input state requirements)",
+   "upstream_full_file_sha256": "f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af",
+   "sha256": "5ad33b0e4adb39e873a54250a5eaf1a9c2620a31f8903a147ec377142b04c2ad",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/__init__.py#L4086-L4169"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools____init__.py.L4421-L4463.txt",
+   "upstream_path": "lib/galaxy/tools/__init__.py",
+   "kind": "excerpt lines 4421-4463",
+   "topic": "ExtractDatasetCollectionTool (__EXTRACT_DATASET__)",
+   "upstream_full_file_sha256": "f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af",
+   "sha256": "c7897e60aff2e34d955f55769b4a3d90c3d19083f3580ce67820c8a5bfb49afd",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/__init__.py#L4421-L4463"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools____init__.py.L4552-L4695.txt",
+   "upstream_path": "lib/galaxy/tools/__init__.py",
+   "kind": "excerpt lines 4552-4695",
+   "topic": "FilterDatasetsTool / FilterEmptyDatasetsTool (__FILTER_EMPTY_DATASETS__)",
+   "upstream_full_file_sha256": "f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af",
+   "sha256": "c72db3488ecdbfa84a16e4d6633e366a6ff3fdd9d2f463dd3a5310ff75a02488",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/__init__.py#L4552-L4695"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools____init__.py.L4968-L5050.txt",
+   "upstream_path": "lib/galaxy/tools/__init__.py",
+   "kind": "excerpt lines 4968-5050",
+   "topic": "RelabelFromFileTool (__RELABEL_FROM_FILE__)",
+   "upstream_full_file_sha256": "f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af",
+   "sha256": "fb8236593fcb153c8a82e46c63cd168a090ed85a29697ea38b0e9f4ee42a3334",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/__init__.py#L4968-L5050"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__workflow__modules.py.L731-L830.txt",
+   "upstream_path": "lib/galaxy/workflow/modules.py",
+   "kind": "excerpt lines 731-830",
+   "topic": "workflow map-over detection (_find_collections_to_match)",
+   "upstream_full_file_sha256": "0c7d4f8444343f339d815f654f5e5d8b22375d1b056ca3ca2770d8c2b0c7324d",
+   "sha256": "b8321a93614973b08877b05af3635b17a9c7d5a073074fa9273a611547ad31e4",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/workflow/modules.py#L731-L830"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__workflow__run.py.L469-L500.txt",
+   "upstream_path": "lib/galaxy/workflow/run.py",
+   "kind": "excerpt lines 469-500",
+   "topic": "replacement_for_input (multiple-connection ordering)",
+   "upstream_full_file_sha256": "7bd38bc1f0dc92781c3874ce5f4b1d329ca47eaea46d8f8fbf982bd74ddc1462",
+   "sha256": "d46865a21e0c15b394c28f218d6d64cf1df8e80f1fb1c62ffb0fd98cf6be3a79",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/workflow/run.py#L469-L500"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__job_execution__output_collect.py.L538-L680.txt",
+   "upstream_path": "lib/galaxy/job_execution/output_collect.py",
+   "kind": "excerpt lines 538-680",
+   "topic": "discover_datasets file walking + sorting",
+   "upstream_full_file_sha256": "29491d1a3212c1d1bda927354cc816f13a80e0e0cce7e1d606bb1fd41deb4cf2",
+   "sha256": "0f4d7a3855a6340d11e73f5922a6dec9bdb7801e5420dfd6c4d346b5ddfe51b5",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/job_execution/output_collect.py#L538-L680"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model__store__discover.py.L1179-L1289.txt",
+   "upstream_path": "lib/galaxy/model/store/discover.py",
+   "kind": "excerpt lines 1179-1289",
+   "topic": "discovered dataset designation/element identifiers",
+   "upstream_full_file_sha256": "dfe9473ed180f57ddf4d832248c9e59c892f0f8b84b6afe4c26972ebf9395b85",
+   "sha256": "b3e48c9c706fdc650f9252897577293704b7f83f9d011a6bc324a8a1bfbdabee",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/store/discover.py#L1179-L1289"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__metadata__set_metadata.py.L128-L165.txt",
+   "upstream_path": "lib/galaxy/metadata/set_metadata.py",
+   "kind": "excerpt lines 128-165",
+   "topic": "set_meta_with_tool_provided (metadata recomputed after every job)",
+   "upstream_full_file_sha256": "9bdb42dfca082012a6442a92e5a8da87141c188a580ca50ae80f39801aa8eb0f",
+   "sha256": "03a91a6d9f567920addaea85130170da8085a2d744774837f4f5d8ac262b6381",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/metadata/set_metadata.py#L128-L165"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model__metadata.py.L334-L360.txt",
+   "upstream_path": "lib/galaxy/model/metadata.py",
+   "kind": "excerpt lines 334-360",
+   "topic": "MetadataParameter.to_safe_string",
+   "upstream_full_file_sha256": "267945b70a197c71053c968d7ab3f58e926b2995b5c31a0cd706db776c07e811",
+   "sha256": "19d6fb87b2e9858b59bc8518ae2eaa34121f11e3a074c51743afea0d5a538778",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/metadata.py#L334-L360"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model__metadata.py.L598-L607.txt",
+   "upstream_path": "lib/galaxy/model/metadata.py",
+   "kind": "excerpt lines 598-607",
+   "topic": "ColumnTypesParameter.to_string (',' join)",
+   "upstream_full_file_sha256": "267945b70a197c71053c968d7ab3f58e926b2995b5c31a0cd706db776c07e811",
+   "sha256": "761e8b71c1ac46110d1330e39dcc27aa85444197cb844640383373402f682fd8",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/metadata.py#L598-L607"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools__wrappers.py.L297-L440.txt",
+   "upstream_path": "lib/galaxy/tools/wrappers.py",
+   "kind": "excerpt lines 297-440",
+   "topic": "MetadataWrapper + DatasetFilenameWrapper.element_identifier",
+   "upstream_full_file_sha256": "75aa92bbdf3a0de91ca636950daad234af7db4a87c5fac2337d1bfa9aa0c962f",
+   "sha256": "1fb5bbd94e8e57174f496a44f8306c28d5aec691b6fea4f1b23935081aa3f6d7",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/wrappers.py#L297-L440"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tools__actions____init__.py.L660-L690.txt",
+   "upstream_path": "lib/galaxy/tools/actions/__init__.py",
+   "kind": "excerpt lines 660-690",
+   "topic": "metadata_source -> init_meta(copy_from=...) at job creation",
+   "upstream_full_file_sha256": "31106286c92635e32f411670228061cee6c50b4cc8d49e7cd49dfc069ed7ab26",
+   "sha256": "f19b07813fe172bc5106de03dae362de591b590fa25ba589352186ba70b0a2d1",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tools/actions/__init__.py#L660-L690"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model____init__.py.L5150-L5160.txt",
+   "upstream_path": "lib/galaxy/model/__init__.py",
+   "kind": "excerpt lines 5150-5160",
+   "topic": "Dataset.has_data",
+   "upstream_full_file_sha256": "1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff",
+   "sha256": "c6e9b724311b91be3676a9cd95915b6df4197780ee66412185afab64b0ca4e43",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/__init__.py#L5150-L5160"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model____init__.py.L6441-L6476.txt",
+   "upstream_path": "lib/galaxy/model/__init__.py",
+   "kind": "excerpt lines 6441-6476",
+   "topic": "HistoryDatasetAssociation.copy (shares file, copies metadata, new_name)",
+   "upstream_full_file_sha256": "1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff",
+   "sha256": "7b89cc7b45db71422ba72818550b774617edaeb1ae2fb2d02f214aa708b02bce",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/__init__.py#L6441-L6476"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model____init__.py.L7570-L7582.txt",
+   "upstream_path": "lib/galaxy/model/__init__.py",
+   "kind": "excerpt lines 7570-7582",
+   "topic": "DatasetCollection.elements ordered by element_index",
+   "upstream_full_file_sha256": "1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff",
+   "sha256": "c783d5399adc51bffdc5cf2cf8a7307cc054a260abbbb8a314b50e67f27c7254",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/__init__.py#L7570-L7582"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__model____init__.py.L8100-L8136.txt",
+   "upstream_path": "lib/galaxy/model/__init__.py",
+   "kind": "excerpt lines 8100-8136",
+   "topic": "DatasetCollection.first_dataset_element / __getitem__",
+   "upstream_full_file_sha256": "1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff",
+   "sha256": "0ad5d92142b1dcc8179c9b32c779c52821b37d151068187ec2e6ba733e986af3",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/model/__init__.py#L8100-L8136"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__datatypes__sequence.py.L102-L130.txt",
+   "upstream_path": "lib/galaxy/datatypes/sequence.py",
+   "kind": "excerpt lines 102-130",
+   "topic": "Sequence.set_meta",
+   "upstream_full_file_sha256": "45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628",
+   "sha256": "3ae62bbdf7c02af124801e799200f38c76e093185d3fdcc4cc64fb1e69ec6e15",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/datatypes/sequence.py#L102-L130"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__datatypes__sequence.py.L368-L391.txt",
+   "upstream_path": "lib/galaxy/datatypes/sequence.py",
+   "kind": "excerpt lines 368-391",
+   "topic": "Fasta.set_meta",
+   "upstream_full_file_sha256": "45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628",
+   "sha256": "753b317432ed7c2c761c4aa3edb879c901d07c49b80790ac70512292639defba",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/datatypes/sequence.py#L368-L391"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__datatypes__sequence.py.L723-L749.txt",
+   "upstream_path": "lib/galaxy/datatypes/sequence.py",
+   "kind": "excerpt lines 723-749",
+   "topic": "BaseFastq.set_meta",
+   "upstream_full_file_sha256": "45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628",
+   "sha256": "347a0f6ac1d4e85da6a859281bbfb3e1177fbb371b3e8344b3f17a3619e6aeb4",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/datatypes/sequence.py#L723-L749"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__datatypes__sequence.py.L892-L910.txt",
+   "upstream_path": "lib/galaxy/datatypes/sequence.py",
+   "kind": "excerpt lines 892-910",
+   "topic": "Fastq / FastqSanger classes",
+   "upstream_full_file_sha256": "45265db4b1dc52d6cad96f203c7fd420d98dec3a0903b870ba164b200913e628",
+   "sha256": "0b3bf7f0b820c7caeccbbf36e434bc5079898fed5959efc5700eee13e2f5f791",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/datatypes/sequence.py#L892-L910"
+  },
+  {
+   "path": "upstream/galaxy-release_26.1-excerpts/lib__galaxy__tool_util__deps__singularity_util.py.L1-L120.txt",
+   "upstream_path": "lib/galaxy/tool_util/deps/singularity_util.py",
+   "kind": "excerpt lines 1-120",
+   "topic": "singularity --cleanenv default (job environment / locale)",
+   "upstream_full_file_sha256": "341245bd74e399a63dfe4f426c8c260f5d6b04a89638217bb21483498f54d5bc",
+   "sha256": "53c5d57e2830cf54a0ed53a0a86a9bcd4a041d6945f4a5fe09040eb8d1f1954b",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/e6dede47eb7a1c3866d5fec1649af8214d7b1fe9/lib/galaxy/tool_util/deps/singularity_util.py#L1-L120"
+  },
+  {
+   "path": "upstream/historical/extract_dataset.xml@acec4f6de36f",
+   "upstream_path": "lib/galaxy/tools/extract_dataset.xml",
+   "kind": "historical full copy",
+   "ref": "acec4f6de36f",
+   "topic": "__EXTRACT_DATASET__ 1.0.1 (last commit before bump to 1.0.2)",
+   "sha256": "c7f7af240e81d572f0b9c7c4a10228e425bf8610aad652d168308666d8accf69",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/acec4f6de36f/lib/galaxy/tools/extract_dataset.xml"
+  },
+  {
+   "path": "upstream/historical/extract_dataset.xml@2ff11415bdd5",
+   "upstream_path": "lib/galaxy/tools/extract_dataset.xml",
+   "kind": "historical full copy",
+   "ref": "2ff11415bdd5",
+   "topic": "__EXTRACT_DATASET__ bumped to 1.0.2 (paired_or_unpaired/record support)",
+   "sha256": "443bb0e678da8c2bdaee8965af4f92f757bed78c92550695589cc84068f24611",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/2ff11415bdd5/lib/galaxy/tools/extract_dataset.xml"
+  },
+  {
+   "path": "upstream/historical/catWrapper.xml@3481880c41f3",
+   "upstream_path": "tools/filters/catWrapper.xml",
+   "kind": "historical full copy",
+   "ref": "3481880c41f3c2adac3b754121443c82a6b9db8e",
+   "topic": "cat1 1.0.0 before 2025-09 modernization (python wrapper)",
+   "sha256": "073155d8d0d81eb68f3b7558ecf42b9b2359a77ad887fe3687432dca0badd543",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/3481880c41f3c2adac3b754121443c82a6b9db8e/tools/filters/catWrapper.xml"
+  },
+  {
+   "path": "upstream/historical/catWrapper.py@3481880c41f3",
+   "upstream_path": "tools/filters/catWrapper.py",
+   "kind": "historical full copy",
+   "ref": "3481880c41f3c2adac3b754121443c82a6b9db8e",
+   "topic": "cat1 python wrapper before 2025-09 modernization",
+   "sha256": "f407adaf2be37d71f1a924d336f51b4f105414724c5971942148dbe9125fa25c",
+   "upstream_url": "https://github.com/galaxyproject/galaxy/blob/3481880c41f3c2adac3b754121443c82a6b9db8e/tools/filters/catWrapper.py"
+  },
+  {
+   "path": "upstream/historical/tools__init__.py@acec4f6de36f.ExtractDatasetCollectionTool.L3339-L3378.txt",
+   "upstream_path": "lib/galaxy/tools/__init__.py",
+   "kind": "historical excerpt lines 3339-3378",
+   "ref": "acec4f6de36f",
+   "topic": "ExtractDatasetCollectionTool as of __EXTRACT_DATASET__ 1.0.1",
+   "sha256": "e379967d9e5c2562746dfb03ab9b3a4363ff48319edaf7282f2a7d7c6a70e9f7"
+  }
+ ],
+ "derived_files": [
+  {
+   "path": "dag.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "491070a635f4e535b45f658a8be5d43988f31dc341a9c0a222dc228b716c84ff"
+  },
+  {
+   "path": "dag-summary.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "fd7a8a95081d41449c82f492645e0a599418581fe3b9e96b22d5f2ec6082bed2"
+  },
+  {
+   "path": "galaxy-metadata-and-collections.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "29d49ce288f2347a4473bf5fb4c08b1fe4da373bd0b3b5414435c2752f15b425"
+  },
+  {
+   "path": "Filter1.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "8656afb8d208abd14c67692ab57ad5a3d5ac64c1c496d86567b84d8219e4df16"
+  },
+  {
+   "path": "Grouping1.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "7858e55c2773aa7497afd2e32f93aa2fafdf21cae16e8c8e45859ca073c67dd6"
+  },
+  {
+   "path": "cat1.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "e96fc2b432d65089b70aa61da5468b7f3a8b221af712bea17b4e7f82c72783ed"
+  },
+  {
+   "path": "trimmer.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "4c230ce8ce07aa7d512066ba6441289ca44a87f843671b174ecd8b7494d43743"
+  },
+  {
+   "path": "__EXTRACT_DATASET__.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "305c18782e97d245525d420ce43b543e07b92e38695bdccb3ff8c1ff159b5e72"
+  },
+  {
+   "path": "__FILTER_EMPTY_DATASETS__.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "2cb8b41a1d479368bb0e1f7c134ea1a8ae632b534ed757345f1aa261861231c4"
+  },
+  {
+   "path": "__RELABEL_FROM_FILE__.md",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "3fbec2f128bea43dad5af69a3248215f6df7f32be06e58719fcef322e831a180"
+  },
+  {
+   "path": "Filter1.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "e2ab2deb690a03e643f929119cb03f1156a1079b9abee50d9ff084c1ac4e4a0e"
+  },
+  {
+   "path": "Grouping1.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "d664b62e6df7e84a5232509453bb4094df4fc948373ade9738ac8e98cbf58a83"
+  },
+  {
+   "path": "cat1.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "1c32fbe878a517da6787ec3e40021a6067ab1a4de995a90e2a56e43d04cc6201"
+  },
+  {
+   "path": "trimmer.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "f70d6c29b05417f60fe9452144ace9d482c1b9feeeba0abca87db0bb9e7166f6"
+  },
+  {
+   "path": "__EXTRACT_DATASET__.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "04464f72353eb09e8cf8ed0d2ff8d14cd1af9d2a0f2e74ca259b7ff89f9b4836"
+  },
+  {
+   "path": "__FILTER_EMPTY_DATASETS__.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "af7702dc6ea62a1a4c6d5ab6ad5478b07c9712ada62d21385a80e648366bb9c1"
+  },
+  {
+   "path": "__RELABEL_FROM_FILE__.params.json",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "9363cfaf7c4142da80e46de2b839d6abcc4ce728ae0982f359e0491702353f75"
+  },
+  {
+   "path": "scripts/build_dag.py",
+   "kind": "authored/derived (not upstream)",
+   "sha256": "c40cf3ce62daf4fd5249c1b5dcaa25a6f5b2cc10541ab8f32dc67fa81737694d"
+  }
+ ],
+ "derived_inputs": {
+  "workflows": [
+   "galaxy/workflows/wf1_msp2_genotyping_renaming_cov_threshold_20250628.ga",
+   "galaxy/workflows/Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga"
+  ],
+  "toolshed_xmls_consulted_for_param_kinds": "spec/galaxy-tools/* (fetched by sibling agent at the pinned changesets; read-only here): split_file_on_column ff2a81aa3f08, collapse_collections 90981f86000f, collection_column_join 3ddd99c7efee, mafft 1233363389c1, text_processing 6073bb457ec0, and others",
+  "regenerate": "python3 -I spec/galaxy-core/scripts/build_dag.py <PROJ>  (regenerates dag.json and the 7 *.params.json)"
+ },
+ "nothing_executed": "No downloaded code was executed; upstream files are stored as data. Only locally authored scripts (scripts/build_dag.py and a copy helper) were run."
+}

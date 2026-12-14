@@ -1,0 +1,44 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "nml",
+ "name": "collapse_collections",
+ "changeset_revision": "90981f86000f",
+ "changeset_node": "90981f86000fe8a11effad5b7592502015ff9e33",
+ "changeset_local_rev": 7,
+ "changeset_date": "2020-08-13 16:46 -0400",
+ "changeset_description": "\"planemo upload commit a4a44618ffd955909c0d21d12d73659e9086bdb9\"",
+ "upstream_source": {
+  "commit": "a4a44618ffd955909c0d21d12d73659e9086bdb9"
+ },
+ "toolshed_repository_api": {
+  "id": "7bd57763926b9cbf",
+  "remote_repository_url": "",
+  "homepage_url": "",
+  "description": "Collection tool that collapses a list of files into a single datasset in order of appears in collection"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "90981f86000f",
+  "date": "2020-08-13 16:46 -0400"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/nml/collapse_collections/archive/90981f86000f.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/nml/collapse_collections (Mercurial wire protocol, anonymous) then hg archive -r 90981f86000f -t tgz --prefix collapse_collections-90981f86000f/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "collapse_collections-90981f86000f.tar.gz",
+ "archive_sha256": "5191627a37d4486dd9e23dc0b859d5316b44a10931e7d3bfb205f63a38a34708",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "b0e29f61c761f7b94b903a824c087d509f0b744e56901c310a4e4bc534015a1c",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "5e84d042558928cd19e7be0d418efe9e581a19f0a87ef848d829518a0d8e7f89",
+  "merge.xml": "c4f619bd250ee4a723017edd815ddc68c7a81c38025a082d61b11465e394460e",
+  "test-data/answer.txt": "4d95930e915135ff446ef5adf12d88d21b94a2f5e9a9ea06e7d0289697f7fcea",
+  "test-data/answer2.tsv": "29f2033aee20454e84966755ec077352b0b2f2ebb7deb79e24885b5afacad84e",
+  "test-data/answer3.tsv": "96132bf8a844f0a7c1270848f792cab0e7ca26bc6ee90d8e304c7d1fe2f35eea",
+  "test-data/input1": "43e7cb58fffb4866b47f912caaca13407cc3eaea1d23d880c8295d363ac6e364",
+  "test-data/input2": "9039bad49a1decd9d4290cc490afa2130757ac534a8cfa15c00598a92ecccb5e",
+  "test-data/strain1.tsv": "7048cc1515f477ac9c6305bfc669eda9031a148d58d362b6ae59385b1fbe12b3",
+  "test-data/strain2.tsv": "7cd37cf6d166892cdd069a2d4d3b15e792f64fc96c5f32805a5e5df1c31c9fdc"
+ }
+}

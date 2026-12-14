@@ -1,0 +1,27 @@
+{
+ "avoid_scientific_notation": true,
+ "error_handling": {
+  "auto_col_types": true,
+  "fail_on_non_existent_columns": true,
+  "non_computable": {
+   "action": "--fail-on-non-computable",
+   "__current_case__": 0
+  }
+ },
+ "input": "<connected>",
+ "ops": {
+  "header_lines_select": "no",
+  "__current_case__": 0,
+  "expressions": [
+   {
+    "__index__": 0,
+    "cond": "((((c10-c9)/abs(c10-c9))*(c20-c9))/(abs((c10-c9)/abs(c10-c9))))+1",
+    "add_column": {
+     "mode": "",
+     "__current_case__": 0,
+     "pos": ""
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/workflow/run.py lines 469-500
+# Topic: replacement_for_input (multiple-connection ordering)
+# Full-file sha256: 7bd38bc1f0dc92781c3874ce5f4b1d329ca47eaea46d8f8fbf982bd74ddc1462
+# ---8<---
+    def replacement_for_input(
+        self, trans, step: "WorkflowStep", input_dict: dict[str, Any]
+    ) -> modules.StepInputReplacement:
+        replacement: modules.StepInputReplacement = NO_REPLACEMENT
+        prefixed_name = input_dict["name"]
+        multiple = input_dict["multiple"]
+        is_data = input_dict["input_type"] in ["dataset", "dataset_collection"]
+        if prefixed_name in step.input_connections_by_name:
+            connection = step.input_connections_by_name[prefixed_name]
+            if input_dict["input_type"] == "dataset" and multiple:
+                temp = [self.replacement_for_connection(c) for c in connection]
+                # If replacement is just one dataset collection, replace tool
+                # input_dict with dataset collection - tool framework will extract
+                # datasets properly.
+                if len(temp) == 1:
+                    if isinstance(temp[0], model.HistoryDatasetCollectionAssociation):
+                        replacement = temp[0]
+                    else:
+                        replacement = temp
+                else:
+                    replacement = temp
+            else:
+                replacement = self.replacement_for_connection(connection[0], is_data=is_data)
+        elif (
+            step.state
+            and (state_input := get_path(step.state.inputs, nested_key_to_path(prefixed_name), None))
+            and not is_runtime_value(state_input)
+        ):
+            # workflow submitted with step parameters populates state directly
+            # via populate_module_and_state
+            replacement = state_input
+        elif (step_input := step.inputs_by_name.get(prefixed_name)) and step_input.default_value_set:

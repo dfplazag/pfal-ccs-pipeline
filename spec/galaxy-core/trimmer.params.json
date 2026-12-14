@@ -1,0 +1,36 @@
+{
+ "tool_id": "trimmer",
+ "pinned_versions_in_ga": [
+  "0.0.2"
+ ],
+ "n_steps": 1,
+ "n_distinct_parameter_sets": 1,
+ "parameter_sets": [
+  {
+   "params": {
+    "col": "1",
+    "end": "-2",
+    "fastq": "",
+    "ignore": null,
+    "input1": "<connected>",
+    "start": "1"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 361,
+     "label": "msp2_protseqs_tabular_no_frame_in_seqname",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "360.output"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

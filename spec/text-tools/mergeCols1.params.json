@@ -1,0 +1,1274 @@
+{
+ "tool_short_id": "mergeCols1",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/devteam/merge_cols/mergeCols1/1.0.2"
+ ],
+ "tool_versions": [
+  "1.0.2"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "dd40b1e9eebe",
+  "name": "merge_cols",
+  "owner": "devteam",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 36,
+ "n_distinct_param_sets": 11,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "mergeCols1#1",
+   "n_steps": 9,
+   "params": {
+    "col1": "1",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "2"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"1\" \"5\" 2"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 22,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 12,
+        "label": "glurp_creates_c5_w_underline",
+        "tool": "addValue",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 23,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 13,
+        "label": null,
+        "tool": "addValue",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 24,
+     "label": "glurp_creates_SAMPLE_READNUMBER_C6",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 14,
+        "label": "glurp_add_C5_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_SAMPLE_READNUMBER_C6"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 25,
+     "label": "csp_creates_SAMPLE_READNUMBER_C6",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 15,
+        "label": "csp_add_C5_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "csp_creates_SAMPLE_READNUMBER_C6"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 28,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 18,
+        "label": "msp2_pos_strand_seqs",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": null
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 29,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 19,
+        "label": "msp2_neg_strand_seqs",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": null
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 30,
+     "label": "msp1_creates_SAMPLE_READNUMBER_C6",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 20,
+        "label": "msp1_add_C5_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_SAMPLE_READNUMBER_C6"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 31,
+     "label": "creates_SAMPLE_READNUMBER_C6",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 21,
+        "label": "add_C5_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "creates_SAMPLE_READNUMBER_C6"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 43,
+     "label": "csp_creates_c6_with_fasta_headers",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 27,
+        "label": "csp_creates_c5_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "csp_creates_c6_with_fasta_headers"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#2",
+   "n_steps": 1,
+   "params": {
+    "col1": "1",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "4"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"1\" \"5\" 4"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 157,
+     "label": "csp_creates_c6_with_fasta_headers_premafft",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 153,
+        "label": "csp_creates_c5_with_underscore_premafft",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "csp_creates_c6_with_fasta_headers_premafft"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#3",
+   "n_steps": 3,
+   "params": {
+    "col1": "2",
+    "col2": "30",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "24"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"2\" \"30\" 24"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 178,
+     "label": "glurp_creates_C31_w_FAMILY_SIZEVAR",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 173,
+        "label": "glurp_add_C30_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C31_w_FAMILY_SIZEVAR"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 181,
+     "label": "msp2_creates_C31_w_FAMILY_SIZEVAR",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 177,
+        "label": "msp2_add_C30_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C31_w_FAMILY_SIZEVAR"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 183,
+     "label": "msp1_creates_C31_w_FAMILY_SIZEVAR",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 179,
+        "label": "msp1_add_C30_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C31_w_FAMILY_SIZEVAR"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#4",
+   "n_steps": 3,
+   "params": {
+    "col1": "28",
+    "col2": "30",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "31"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"28\" \"30\" 31"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 182,
+     "label": "glurp_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter",
+     "name": "Merge Columns",
+     "annotation": "This column allows the resulting table to be filtered with the sizevars passing readcov filter",
+     "input_connections": {
+      "input1": [
+       {
+        "step": 178,
+        "label": "glurp_creates_C31_w_FAMILY_SIZEVAR",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 186,
+     "label": "msp2_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter",
+     "name": "Merge Columns",
+     "annotation": "This column allows the resulting table to be filtered with the sizevars passing readcov filter",
+     "input_connections": {
+      "input1": [
+       {
+        "step": 181,
+        "label": "msp2_creates_C31_w_FAMILY_SIZEVAR",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 188,
+     "label": "msp1_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter",
+     "name": "Merge Columns",
+     "annotation": "This column allows the resulting table to be filtered with the sizevars passing readcov filter",
+     "input_connections": {
+      "input1": [
+       {
+        "step": 183,
+        "label": "msp1_creates_C31_w_FAMILY_SIZEVAR",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C32_w_SAMPLE_FAMILY_SIZEVAR_prefilter"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#5",
+   "n_steps": 3,
+   "params": {
+    "col1": "33",
+    "col2": "27",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "34"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"33\" \"27\" 34"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 192,
+     "label": "glurp_creates_C35_w_full_msp2_posstrand",
+     "name": "Merge Columns",
+     "annotation": "This column is not used anymore for downstream calculations, it is kept only to mantain the number of columns in downstream tabular files ",
+     "input_connections": {
+      "input1": [
+       {
+        "step": 187,
+        "label": "glurp_creates_C33_w_fwpcr1_and_C34_w_rvpcr1_prefilter",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C35_w_full_msp2_posstrand"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 196,
+     "label": "msp2_creates_C35_w_full_msp2_posstrand",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 191,
+        "label": "msp2_creates_C33_w_fwpcr1_and_C34_w_rvpcr1_prefilter",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C35_w_full_msp2_posstrand"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 198,
+     "label": "msp1_creates_C35_w_full_msp2_posstrand",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 193,
+        "label": "msp1_creates_C33_w_fwpcr1_and_C34_w_rvpcr1_prefilter",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C35_w_full_msp2_posstrand"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#6",
+   "n_steps": 8,
+   "params": {
+    "col1": "1",
+    "col2": "4",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "2"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"1\" \"4\" 2"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 229,
+     "label": "glurp_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 220,
+        "label": "glurp_creates_C4_with_underscore_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 235,
+     "label": "msp2_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 228,
+        "label": "msp2_creates_C4_with_underscore",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 239,
+     "label": "msp1_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 232,
+        "label": "msp1_creates_C4_with_underscore_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 271,
+     "label": "glurp_creates_C5_SAMPLE_SEQVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 265,
+        "label": "glurp_creates_C4_with_underscore_for_all_called_seqvars_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C5_SAMPLE_SEQVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 275,
+     "label": "msp2_creates_C5_SAMPLE_SEQVARCALLED",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 270,
+        "label": "msp2_creates_C4_with_underscore_for_all_called_seqvars",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C5_SAMPLE_SEQVARCALLED"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 277,
+     "label": "msp1_creates_C5_SAMPLE_SEQVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 273,
+        "label": "msp1_creates_C4_with_underscore_for_all_called_seqvars_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C5_SAMPLE_SEQVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 339,
+     "label": "msp2_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 335,
+        "label": "msp2_creates_C4_with_underscore_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C5_SAMPLE_FAMILY_SIZEVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 353,
+     "label": "msp2_creates_C5_SAMPLE_SEQVARCALLED_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 351,
+        "label": "msp2_creates_C4_with_underscore_for_all_called_seqvars_r2",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C5_SAMPLE_SEQVARCALLED_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#7",
+   "n_steps": 2,
+   "params": {
+    "col1": "2",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "32"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"2\" \"5\" 32"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 243,
+     "label": "glurp_creates_C40_w_SAMPLE_SEQVAR_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 236,
+        "label": "glurp_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_creates_C40_w_SAMPLE_SEQVAR_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 249,
+     "label": "msp1_creates_C40_w_SAMPLE_SEQVAR_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 244,
+        "label": "msp1_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_creates_C40_w_SAMPLE_SEQVAR_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#8",
+   "n_steps": 2,
+   "params": {
+    "col1": "2",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "39"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"2\" \"5\" 39"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 246,
+     "label": "msp2_creates_C40_w_SAMPLE_SEQVAR",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 241,
+        "label": "msp2_reads_passing_sizevar_thresholding",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C40_w_SAMPLE_SEQVAR"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 342,
+     "label": "msp2_creates_C40_w_SAMPLE_SEQVAR_r2",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 340,
+        "label": "msp2_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C40_w_SAMPLE_SEQVAR_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#9",
+   "n_steps": 2,
+   "params": {
+    "col1": "1",
+    "col2": "4",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "2"
+     },
+     {
+      "__index__": 1,
+      "datacol": "5"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"1\" \"4\" 2 5"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 291,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 288,
+        "label": "glurp_adds_dnaseq_number",
+        "tool": "addValue",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 295,
+     "label": null,
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 292,
+        "label": "msp1_adds_dnaseq_number",
+        "tool": "addValue",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": null,
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#10",
+   "n_steps": 1,
+   "params": {
+    "col1": "2",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "4"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"2\" \"5\" 4"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 375,
+     "label": "msp2_creates_c6_w_fastaheader",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 372,
+        "label": "msp2_adds_c5_underline_for_protseq_fasta",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_c6_w_fastaheader"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": null
+    }
+   ]
+  },
+  {
+   "param_set_id": "mergeCols1#11",
+   "n_steps": 2,
+   "params": {
+    "col1": "1",
+    "col2": "5",
+    "columns": [
+     {
+      "__index__": 0,
+      "datacol": "2"
+     },
+     {
+      "__index__": 1,
+      "datacol": "5"
+     },
+     {
+      "__index__": 2,
+      "datacol": "4"
+     }
+    ],
+    "input1": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/mergeCols.py \"<input1>\" \"<out_file1>\" \"1\" \"5\" 2 5 4"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 376,
+     "label": "msp2_creates_C6_w_fasta_headers",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 373,
+        "label": "msp2_createsC5_underline",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C6_w_fasta_headers"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": null
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 377,
+     "label": "msp2_creates_C6_w_fasta_headers_pre_MAFFT_wo_root",
+     "name": "Merge Columns",
+     "annotation": null,
+     "input_connections": {
+      "input1": [
+       {
+        "step": 374,
+        "label": "msp2_createsC5_underline_pre_MAFFT_wo_root",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_creates_C6_w_fasta_headers_pre_MAFFT_wo_root"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": null
+    }
+   ]
+  }
+ ]
+}

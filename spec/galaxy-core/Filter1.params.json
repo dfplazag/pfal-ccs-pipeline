@@ -1,0 +1,607 @@
+{
+ "tool_id": "Filter1",
+ "pinned_versions_in_ga": [
+  "1.1.1"
+ ],
+ "n_steps": 33,
+ "n_distinct_parameter_sets": 15,
+ "parameter_sets": [
+  {
+   "params": {
+    "cond": "c2>=113",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 9,
+     "label": "Sample_cov_thresholding",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "1.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c2>=0.16",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 137,
+     "label": "csp_seqs_w_cov_above_16percent",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "133.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 254,
+     "label": "glurp_seqvars_0_16_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "251.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 256,
+     "label": "msp2_seqvars_0_16_cov_threshold",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "253.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 258,
+     "label": "msp1_seqvars_0_16_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "255.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 345,
+     "label": "msp2_seqvars_0_16_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "344.table"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c24>0",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 139,
+     "label": "glurp_Positive_sizevars_filter",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "135.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 142,
+     "label": "msp2_Positive_sizevars_filter",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "138.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 144,
+     "label": "msp1_Positive_sizevars_filter",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "140.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26>0",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 143,
+     "label": "glurp_Fw_posstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "139.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 146,
+     "label": "msp2_Fw_posstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "142.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 148,
+     "label": "msp1_Fw_posstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "144.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c25<0",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 147,
+     "label": "glurp_Fw_posstrand_Rv_negstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "143.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 150,
+     "label": "msp2_Fw_posstrand_Rv_negstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "146.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 152,
+     "label": "msp1_Fw_posstrand_Rv_negstrand_annealing_only",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "148.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c5==0",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 151,
+     "label": "glurp_filters_out_mismatches_annealing_rv_in_c5",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "147.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 154,
+     "label": "msp2_filters_out_mismatches_annealing_rv_in_c5",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "150.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 156,
+     "label": "msp1_filters_out_mismatches_annealing_rv_in_c5",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "152.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c16==0",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 155,
+     "label": "glurp_filters_out_mismatches_annealing_fw_in_c16",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "151.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 158,
+     "label": "msp2_filters_out_mismatches_annealing_fw_in_c16",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "154.out_file1"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 160,
+     "label": "msp1_filters_out_mismatches_annealing_fw_in_c16",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "156.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c10<=1",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 194,
+     "label": "csp_Consensus_MHC_II_binders_rank_equal_or_lower_to_1_percent",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "189.output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 394,
+     "label": "msp2_Consensus_MHC_II_binders_rank_equal_or_lower_to_1_percent",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "389.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c2>=0.14",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 209,
+     "label": "glurp_sizevars_0_14_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "206.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 211,
+     "label": "msp2_sizevars_0_14_cov_threshold",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "208.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 213,
+     "label": "msp1_sizevars_0_14_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "210.table"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 326,
+     "label": "msp2_sizevars_0_14_cov_threshold_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "325.table"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==-3",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 296,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_minus_3",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==1",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 297,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_1",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==-1",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 298,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_minus_1",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==2",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 299,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==-2",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 300,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_minus_2",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "cond": "c26==3",
+    "header_lines": "0",
+    "input": "<connected>"
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 301,
+     "label": "msp2_selects_reads_where_length_diff_query_and_subject_equals_3",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "293.out_file1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

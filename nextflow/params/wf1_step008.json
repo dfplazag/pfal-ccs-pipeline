@@ -1,0 +1,27 @@
+{
+ "out_opts": null,
+ "precision": "20",
+ "singtabop": {
+  "use_type": "single",
+  "__current_case__": 0,
+  "input": "<connected>",
+  "col_row_names": [
+   "has_row_names"
+  ],
+  "adv": {
+   "header": null,
+   "nrows": null,
+   "skipfooter": null,
+   "skip_blank_lines": true
+  },
+  "user": {
+   "mode": "matrixapply",
+   "__current_case__": 3,
+   "matrixapply_func": {
+    "vector_op": "mean",
+    "__current_case__": 6
+   },
+   "dimension": "0"
+  }
+ }
+}

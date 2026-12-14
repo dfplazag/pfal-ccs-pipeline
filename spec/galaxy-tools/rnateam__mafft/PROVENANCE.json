@@ -1,0 +1,119 @@
+{
+  "owner": "rnateam",
+  "name": "mafft",
+  "tool_shed": "toolshed.g2.bx.psu.edu",
+  "tools_used_from_repo": [
+    "rbc_mafft 7.526+galaxy1"
+  ],
+  "changeset_revision": "1233363389c1",
+  "changeset_node": "1233363389c117cb2597260643ae0ff340711759",
+  "numeric_revision": 17,
+  "changeset_date": "2025-03-05 16:46 +0000",
+  "changeset_description": "planemo upload for repository https://github.com/bgruening/galaxytools/tree/master/tools/mafft commit 16082a6848975215c251a4440c7c3c359fc7d34c",
+  "upstream_source": {
+    "repository_url": "https://github.com/bgruening/galaxytools/tree/master/tools/mafft",
+    "commit": "16082a6848975215c251a4440c7c3c359fc7d34c",
+    "note": "commit taken from the planemo upload message of the Tool Shed changeset"
+  },
+  "requested_archive_url": "https://toolshed.g2.bx.psu.edu/repos/rnateam/mafft/archive/1233363389c1.tar.gz",
+  "requested_archive_result": "HTTP 403 Forbidden (\"Authentication is required to access this page\") on 2026-12-13; /raw-file/ and /file/ hgweb endpoints also 403",
+  "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/rnateam/mafft  (official Tool Shed Mercurial endpoint, anonymous) ; hg archive -r 1233363389c1 -t tgz --prefix mafft-1233363389c1/ mafft-1233363389c1.tar.gz",
+  "mercurial_version": "7.2.6 (PyPI, isolated venv in scratchpad)",
+  "archive_file": "mafft-1233363389c1.tar.gz",
+  "archive_sha256": "dbd82c521defeb1482f63e4e1aca9c46bbcb21337dbd126ed66529bb27dc9ef4",
+  "archive_size_bytes": 55110,
+  "archive_note": "Archive generated locally by `hg archive` from the official Tool Shed repo at the pinned changeset; bytes are not those served by the Tool Shed /archive/ endpoint (which now requires login). Use tree_sha256 / per-file sha256 to verify content.",
+  "extracted_to": "src/mafft-1233363389c1/",
+  "tree_sha256": "da6d281e588f167a62ec10aa1c03338881c85173cdc5e38f74fd6720e8be1bba",
+  "tree_sha256_definition": "sha256 over sorted lines \"<relpath>\\0<sha256(file)>\\n\" for every file under src/<name>-<changeset>/ (includes .hg_archival.txt)",
+  "file_count": 16,
+  "files": [
+    {
+      "path": ".hg_archival.txt",
+      "sha256": "27ffb2dc49a408cffea6be2c8aa208c90269951fe4cc6b013a395626d4056a63",
+      "size": 174
+    },
+    {
+      "path": "macros.xml",
+      "sha256": "87b18cb2d4c8410e7d85bc9c7f7d580184ffe25a082be8ca55431fe82ae3b771",
+      "size": 3734
+    },
+    {
+      "path": "mafft-add.xml",
+      "sha256": "cb58f4031508fef6e34099fc5d258fc647838bba0ede85418140e13d099874a2",
+      "size": 5215
+    },
+    {
+      "path": "mafft.xml",
+      "sha256": "9c416c1d431956fc08300fa8d823981bd59283f834979840abbbed208588ebad",
+      "size": 30659
+    },
+    {
+      "path": "test-data/add_seq.fa",
+      "sha256": "bbbca7306131cba52620669b295dcdeadcd930c85adb3312c51079063249728e",
+      "size": 135
+    },
+    {
+      "path": "test-data/amino_withU.fa",
+      "sha256": "0c62b5ce415d72eae8fab591f505cb1034a01a2d3a342db215a3168aebc605d2",
+      "size": 3008
+    },
+    {
+      "path": "test-data/mafft_add_result.aln",
+      "sha256": "82a54ad7540447d67350e8acd2ba9946903f90bb416c12f348cfe0af4bb60676",
+      "size": 29619
+    },
+    {
+      "path": "test-data/mafft_amino_withU.aln",
+      "sha256": "f36c306a4b9f8599dd880bf213a3fd50f76fb52755afeb3ad50063fd1075700d",
+      "size": 5466
+    },
+    {
+      "path": "test-data/mafft_auto_linsi.aln",
+      "sha256": "868d23be56f2a5e9d06a5148d403bf600d037950ce7c1fe9b5a61e285769a4df",
+      "size": 29500
+    },
+    {
+      "path": "test-data/mafft_custom_original.clustal.aln",
+      "sha256": "c2aa0a2bf2186afc731770b7d86f0547b070a322590d1af8aa050a51787f5134",
+      "size": 35326
+    },
+    {
+      "path": "test-data/mafft_custom_parttree.aln",
+      "sha256": "493f84f145d61027a8e047eadb04caa2f1ad622adcb8649502658a71ab492056",
+      "size": 30112
+    },
+    {
+      "path": "test-data/mafft_default.aln",
+      "sha256": "d1a37cbccc3fa01fa780f4489089a8d1d0457f56b18b37f8e1a0c6e06173b112",
+      "size": 28816
+    },
+    {
+      "path": "test-data/mafft_explicit_amino_blosum80.clustal.aln",
+      "sha256": "3e2b25e89d8a5aa9a24b2aabd9e18d455ee7b1292a119c24d70f40d6511a28aa",
+      "size": 33957
+    },
+    {
+      "path": "test-data/mafft_kimura40.phylip.aln",
+      "sha256": "6c9bde5eeb52ffe8250a4c26d695c19362f3015b47cf1658f8936105a83f86bc",
+      "size": 3782
+    },
+    {
+      "path": "test-data/sample_amino.fa",
+      "sha256": "97d4901a8527c41a413d5b94d293e649c796d71d762f2a77bab8fb7fe2281fe3",
+      "size": 16616
+    },
+    {
+      "path": "test-data/sample_nuc.fa",
+      "sha256": "b02e7a94d44b28cefd57882536294f044cab56d49ec34b0cd0075d49f90cd1dd",
+      "size": 2662
+    }
+  ],
+  "tool_shed_tip_at_retrieval": {
+    "numeric_revision": 19,
+    "node": "915a96a295501f50fe43cabd79a4c2717c238ad2",
+    "date": "2026-12-04 20:46 +0000"
+  },
+  "retrieved_at": "2026-12-13T21:22:14Z",
+  "executed": "nothing from this repository was executed"
+}

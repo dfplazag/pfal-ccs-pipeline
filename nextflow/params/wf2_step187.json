@@ -1,0 +1,22 @@
+{
+ "comment_char": true,
+ "input": "<connected>",
+ "linefilters": [
+  {
+   "__index__": 0,
+   "filter": {
+    "filter_type": "append_text",
+    "__current_case__": 7,
+    "column_text": "ATGAAGGTAATTAAAACATTGTCTATTATA"
+   }
+  },
+  {
+   "__index__": 1,
+   "filter": {
+    "filter_type": "append_text",
+    "__current_case__": 7,
+    "column_text": "TTGTTTTATCTTTTGCCATATTCATATAA"
+   }
+  }
+ ]
+}

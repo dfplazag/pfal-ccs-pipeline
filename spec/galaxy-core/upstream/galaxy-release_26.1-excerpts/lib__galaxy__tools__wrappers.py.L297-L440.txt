@@ -1,0 +1,148 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/tools/wrappers.py lines 297-440
+# Topic: MetadataWrapper + DatasetFilenameWrapper.element_identifier
+# Full-file sha256: 75aa92bbdf3a0de91ca636950daad234af7db4a87c5fac2337d1bfa9aa0c962f
+# ---8<---
+    class MetadataWrapper:
+        """
+        Wraps a Metadata Collection to return MetadataParameters wrapped
+        according to the metadata spec. Methods implemented to match behavior
+        of a Metadata Collection.
+        """
+
+        def __init__(
+            self,
+            dataset: DatasetInstance,
+            compute_environment: Optional["ComputeEnvironment"] = None,
+        ) -> None:
+            self.dataset = dataset
+            self.metadata: MetadataCollection = dataset.metadata
+            self.compute_environment = compute_environment
+
+        def __getattr__(self, name: str) -> Any:
+            rval = self.metadata.get(name, None)
+            if name in self.metadata.spec:
+                if rval is None:
+                    rval = self.metadata.spec[name].no_value
+                metadata_param = self.metadata.spec[name].param
+
+                rval = metadata_param.to_safe_string(rval)
+                if isinstance(metadata_param, FileParameter) and self.compute_environment:
+                    rewrite = self.compute_environment.input_metadata_rewrite(self.dataset, rval)
+                    if rewrite is not None:
+                        rval = rewrite
+
+                # Store this value, so we don't need to recalculate if needed
+                # again
+                setattr(self, name, rval)
+            else:
+                # escape string value of non-defined metadata value
+                rval = wrap_with_safe_string(rval)
+            return rval
+
+        def __bool__(self) -> bool:
+            return bool(self.metadata.__nonzero__())
+
+        __nonzero__ = __bool__
+
+        def __iter__(self) -> Iterator[Any]:
+            return self.metadata.__iter__()
+
+        def element_is_set(self, name: str) -> bool:
+            return self.metadata.element_is_set(name)
+
+        def get(self, key: str, default: Any = None) -> Any:
+            try:
+                return getattr(self, key)
+            except Exception:
+                return default
+
+        def items(self) -> Iterator[tuple[str, Any]]:
+            return iter((k, self.get(k)) for k, v in self.metadata.items())
+
+    def __init__(
+        self,
+        dataset: Optional[Union[DatasetInstance, DatasetCollectionElement]],
+        datatypes_registry: Optional["Registry"] = None,
+        tool: Optional["Tool"] = None,
+        name: Optional[str] = None,
+        compute_environment: Optional["ComputeEnvironment"] = None,
+        identifier: Optional[str] = None,
+        io_type: str = "input",
+        formats: Optional[list[str]] = None,
+        tool_evaluator: Optional["ToolEvaluator"] = None,
+    ) -> None:
+        dataset_instance: Optional[DatasetInstance] = None
+        if not dataset:
+            self.dataset = cast(
+                DatasetInstance,
+                wrap_with_safe_string(
+                    NoneDataset(datatypes_registry=datatypes_registry),
+                    no_wrap_classes=ToolParameterValueWrapper,
+                ),
+            )
+        else:
+            # Tool wrappers should not normally be accessing .dataset directly,
+            # so we will wrap it and keep the original around for file paths
+            # Should we name this .value to maintain consistency with most other ToolParameterValueWrapper?
+            if isinstance(dataset, DatasetCollectionElement):
+                identifier = dataset.element_identifier
+                dataset_instance = dataset.hda
+            else:
+                dataset_instance = dataset
+            assert dataset_instance
+            if formats:
+                direct_match, target_ext, converted_dataset = dataset_instance.find_conversion_destination(formats)
+                if not direct_match and target_ext and converted_dataset:
+                    dataset_instance = converted_dataset
+            self.unsanitized: DatasetInstance = dataset_instance
+            self.dataset = wrap_with_safe_string(dataset_instance, no_wrap_classes=ToolParameterValueWrapper)
+            self.metadata = self.MetadataWrapper(dataset_instance, compute_environment)
+            if isinstance(dataset_instance, HasTags):
+                self.groups = {
+                    tag.user_value.lower()
+                    for tag in dataset_instance.tags  # type: ignore[unused-ignore, attr-defined]
+                    if tag.user_tname == "group"
+                }
+            else:
+                # May be a 'FakeDatasetAssociation'
+                self.groups = set()
+        self.compute_environment = compute_environment
+        self.tool_evaluator = tool_evaluator
+        # TODO: lazy initialize this...
+        self.__io_type = io_type
+        self.false_path: Optional[str] = None
+        if dataset_instance:
+            if self.__io_type == "input":
+                path_rewrite = (
+                    compute_environment
+                    and dataset_instance
+                    and compute_environment.input_path_rewrite(dataset_instance)
+                )
+                if path_rewrite:
+                    self.false_path = path_rewrite
+            else:
+                path_rewrite = compute_environment and compute_environment.output_path_rewrite(dataset_instance)
+                if path_rewrite:
+                    self.false_path = path_rewrite
+        self.datatypes_registry = datatypes_registry
+        self._element_identifier = identifier
+
+    @property
+    def element_identifier(self) -> str:
+        identifier = self._element_identifier
+        if identifier is None:
+            identifier = self.name
+        elif self.tool_evaluator:
+            self.tool_evaluator.consumes_identifiers = True
+        return identifier
+
+    @property
+    def file_ext(self) -> str:
+        return str(
+            getattr(
+                self.unsanitized.datatype,
+                "file_ext_export_alias",
+                self.dataset.extension,
+            )
+        )
+

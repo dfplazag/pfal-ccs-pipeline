@@ -1,0 +1,3 @@
+{
+ "cmd": "blastn -query 'query.dat' -subject 'subject.dat' -task 'blastn' -evalue '0.001' -out 'outputs/output1' -outfmt '6 std sallseqid score nident positive gaps ppos qframe sframe qseq sseq qlen slen salltitles' -num_threads \"${GALAXY_SLOTS:-8}\" -strand both -dust no -max_target_seqs '1000000' -perc_identity '95.0' -qcov_hsp_perc '95.0'"
+}

@@ -1,0 +1,16 @@
+{
+ "what": "pandas v1.2.4 C tokenizer (contains precise_xstrtod used by read_csv float_precision=None in pandas 1.2.x) - reference for exact float parsing port. Not executed.",
+ "source_url": "https://raw.githubusercontent.com/pandas-dev/pandas/v1.2.4/pandas/_libs/src/parser/tokenizer.c",
+ "license_url": "https://raw.githubusercontent.com/pandas-dev/pandas/v1.2.4/LICENSE",
+ "license": "BSD-3-Clause",
+ "retrieved_on": "2026-12-13",
+ "relevant_functions": {
+  "precise_xstrtod": "line 1617",
+  "str_to_int64": "line 1862",
+  "to_boolean": "line 1417"
+ },
+ "files_sha256": {
+  "LICENSE": "07490b1699caa6c8a0df8ba43095c37b86a514d3de3b5ee53071de503dcb107e",
+  "tokenizer.c": "da451239ca87aa5f2f9bdea325f60961356915e2e01c836ae16f0754f7a8b873"
+ }
+}

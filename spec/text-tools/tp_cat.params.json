@@ -1,0 +1,201 @@
+{
+ "tool_short_id": "tp_cat",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_cat/9.5+galaxy0"
+ ],
+ "tool_versions": [
+  "9.5+galaxy0"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "6073bb457ec0",
+  "name": "text_processing",
+  "owner": "bgruening",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 4,
+ "n_distinct_param_sets": 1,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "tp_cat#1",
+   "n_steps": 4,
+   "params": {
+    "inputs": "<connected>",
+    "queries": []
+   },
+   "resolved": {
+    "galaxy_command": "cat '<inputs[0]>' >> '<out_file1>' && cat '<inputs[1]>' >> '<out_file1>' && ... && exit 0  (one cat per connected input, in input_connections order)"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 62,
+     "label": "csp_all_seqs_in_pos_strand_fasta",
+     "name": "Concatenate datasets",
+     "annotation": null,
+     "input_connections": {
+      "inputs": [
+       {
+        "step": 42,
+        "label": null,
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       },
+       {
+        "step": 56,
+        "label": null,
+        "tool": "tab2fasta",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "csp_all_seqs_in_pos_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 63,
+     "label": "msp2_all_seqs_in_pos_strand_fasta",
+     "name": "Concatenate datasets",
+     "annotation": null,
+     "input_connections": {
+      "inputs": [
+       {
+        "step": 44,
+        "label": "msp2_pos_strand_fasta",
+        "tool": "tab2fasta",
+        "output": "output"
+       },
+       {
+        "step": 57,
+        "label": null,
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_all_seqs_in_pos_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 64,
+     "label": "glurp_all_seqs_in_pos_strand_fasta",
+     "name": "Concatenate datasets",
+     "annotation": null,
+     "input_connections": {
+      "inputs": [
+       {
+        "step": 48,
+        "label": null,
+        "tool": "tab2fasta",
+        "output": "output"
+       },
+       {
+        "step": 51,
+        "label": null,
+        "tool": "tab2fasta",
+        "output": "output"
+       },
+       {
+        "step": 58,
+        "label": "revseq_glurp_oligo1",
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       },
+       {
+        "step": 59,
+        "label": "revseq_glurp_oligo2",
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_all_seqs_in_pos_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 65,
+     "label": "msp1_all_seqs_in_pos_strand_fasta",
+     "name": "Concatenate datasets",
+     "annotation": null,
+     "input_connections": {
+      "inputs": [
+       {
+        "step": 53,
+        "label": null,
+        "tool": "tab2fasta",
+        "output": "output"
+       },
+       {
+        "step": 55,
+        "label": null,
+        "tool": "tab2fasta",
+        "output": "output"
+       },
+       {
+        "step": 60,
+        "label": "msp1_revseq_msp1_oligo2",
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       },
+       {
+        "step": 61,
+        "label": "msp1_revseq_msp1_oligo1",
+        "tool": "EMBOSS: revseq82",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_all_seqs_in_pos_strand_fasta"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  }
+ ]
+}

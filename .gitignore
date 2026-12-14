@@ -1,0 +1,18 @@
+# Bulk test data: fetched, not stored.
+# The manifests beside these directories ARE committed -- they carry the download URLs
+# and the checksums tests/fetch_inputs.sh verifies against.
+tests/inputs/*/fastq/
+tests/inputs/*/submitted_gz/
+
+# Galaxy reference outputs (~1.4 GB), not redistributable from here. See docs/validation.md.
+tests/reference/
+
+# Build and run artefacts.
+target/
+work/
+.nextflow*
+results/
+results_test/
+results_test_wf2/
+runs/
+dev/

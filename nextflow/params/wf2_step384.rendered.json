@@ -1,0 +1,5 @@
+{
+ "cmd": "mkdir in && cp 'in.dat' 'in/msp2_fasta_protseqs_pre_MAFFT_wo_root.fa' && mkdir out && set -o pipefail && Digestor -write_ctd ./ && python3 'fill_ctd.py' 'Digestor.ctd' 'args_json' 'hardcoded_json' && Digestor -ini Digestor.ctd -in 'in/msp2_fasta_protseqs_pre_MAFFT_wo_root.fa' -out 'out/output.fasta' && mv 'out/output.fasta' 'outputs/out'",
+ "args_json": "{\"FASTA\": {\"ID\": \"parent\", \"description\": \"keep\"}, \"OPTIONAL_OUTPUTS\": null, \"adv_opts\": {\"force\": false, \"test\": \"False\"}, \"enzyme\": \"unspecific cleavage\", \"in\": \"in.dat\", \"max_length\": \"13\", \"min_length\": \"13\", \"missed_cleavages\": \"1\", \"out_type\": \"fasta\"}",
+ "hardcoded_json": "{\"log\": \"log.txt\", \"threads\": \"${GALAXY_SLOTS:-1}\", \"no_progress\": true}"
+}

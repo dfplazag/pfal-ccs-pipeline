@@ -1,0 +1,94 @@
+{
+ "Add_a_column1": {
+  "module": "column_maker",
+  "owner": "A"
+ },
+ "Filter1": {
+  "module": "filter1",
+  "owner": "A"
+ },
+ "Grouping1": {
+  "module": "grouping1",
+  "owner": "A"
+ },
+ "__EXTRACT_DATASET__": {
+  "module": "extract_dataset",
+  "owner": "B"
+ },
+ "__FILTER_EMPTY_DATASETS__": {
+  "module": "filter_empty_datasets",
+  "owner": "B"
+ },
+ "__RELABEL_FROM_FILE__": {
+  "module": "relabel_from_file",
+  "owner": "B"
+ },
+ "addValue": {
+  "module": "add_value",
+  "owner": "B"
+ },
+ "bg_uniq": {
+  "module": "bg_uniq",
+  "owner": "B"
+ },
+ "cat1": {
+  "module": "cat1",
+  "owner": "B"
+ },
+ "collapse_dataset": {
+  "module": "collapse_dataset",
+  "owner": "B"
+ },
+ "collection_column_join": {
+  "module": "collection_column_join",
+  "owner": "B"
+ },
+ "fasta2tab": {
+  "module": "fasta2tab",
+  "owner": "B"
+ },
+ "fastq_to_fasta_python": {
+  "module": "fastq_to_fasta",
+  "owner": "B"
+ },
+ "filter_by_fasta_ids": {
+  "module": "filter_by_fasta_ids",
+  "owner": "B"
+ },
+ "filter_tabular": {
+  "module": "filter_tabular",
+  "owner": "B"
+ },
+ "mergeCols1": {
+  "module": "merge_cols",
+  "owner": "B"
+ },
+ "tab2fasta": {
+  "module": "tab2fasta",
+  "owner": "B"
+ },
+ "table_compute": {
+  "module": "table_compute",
+  "owner": "A"
+ },
+ "tp_cat": {
+  "module": "tp_cat",
+  "owner": "B"
+ },
+ "tp_easyjoin_tool": {
+  "module": "easyjoin",
+  "owner": "B"
+ },
+ "tp_sorted_uniq": {
+  "module": "sorted_uniq",
+  "owner": "B"
+ },
+ "tp_split_on_column": {
+  "module": "split_on_column",
+  "owner": "B"
+ },
+ "trimmer": {
+  "module": "trimmer",
+  "owner": "B"
+ }
+}

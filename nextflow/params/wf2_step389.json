@@ -1,0 +1,15 @@
+{
+ "comment_char": true,
+ "input": "<connected>",
+ "linefilters": [
+  {
+   "__index__": 0,
+   "filter": {
+    "filter_type": "regex",
+    "__current_case__": 8,
+    "regex_pattern": "Consensus",
+    "regex_action": "include_find"
+   }
+  }
+ ]
+}

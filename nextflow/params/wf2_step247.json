@@ -1,0 +1,15 @@
+{
+ "groupcol": "32",
+ "ignorecase": false,
+ "ignorelines": null,
+ "input1": "<connected>",
+ "operations": [
+  {
+   "__index__": 0,
+   "optype": "length",
+   "opcol": "1",
+   "opround": "no",
+   "opdefault": null
+  }
+ ]
+}

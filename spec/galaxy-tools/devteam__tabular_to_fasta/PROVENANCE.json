@@ -1,0 +1,43 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "devteam",
+ "name": "tabular_to_fasta",
+ "changeset_revision": "0a7799698fe5",
+ "changeset_node": "0a7799698fe5dff3cca80a0c3e0cd31f1a657f7f",
+ "changeset_local_rev": 1,
+ "changeset_date": "2020-02-05 10:51 -0500",
+ "changeset_description": "\"planemo upload for repository https://github.com/galaxyproject/tools-devteam/tree/master/tools/tabular_to_fasta commit 01140c0ac1a926856c55853a0028e5d44935d9e6\"",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/tabular_to_fasta",
+  "commit": "01140c0ac1a926856c55853a0028e5d44935d9e6"
+ },
+ "toolshed_repository_api": {
+  "id": "0b58502f66340f5d",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/tabular_to_fasta",
+  "homepage_url": null,
+  "description": "Tabular-to-FASTA"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "0a7799698fe5",
+  "date": "2020-02-05 10:51 -0500"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/devteam/tabular_to_fasta/archive/0a7799698fe5.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/tabular_to_fasta (Mercurial wire protocol, anonymous) then hg archive -r 0a7799698fe5 -t tgz --prefix tabular_to_fasta-0a7799698fe5/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "tabular_to_fasta-0a7799698fe5.tar.gz",
+ "archive_sha256": "ceea9a2ddb03a42e37d192facebb9282f64429d583a4e67a67bb245f53fdf449",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "75d5cf26058bb0edc727dd71e0eb05a025de9063fda986d2dd4284d6f463b566",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "9ad904427ddf26cfc1760761bfc9eeeab6ba8f595817dfa80fcce8dc93e11124",
+  "tabular_to_fasta.py": "c428eef7c3ad770dd01644f4fabd6b9d3427dc04aad90a2ce3bf276d4c7de1b0",
+  "tabular_to_fasta.xml": "899ca258fa150ada1cd36307df862002504c0c97a4474dab371d4e7d96383268",
+  "test-data/1.fasta": "98d92ef7e4555a67debffc8a1ee77b9df455be73e5ff9afc88b5c8fe975e237d",
+  "test-data/a.tab": "bccc5de9d95482dc67c34a4b457858a12dec372013d935b06565f89bf3b08b7f",
+  "test-data/solexa.tabular": "5bad1668500eea6643aee2062974136820e3f3ad3fe65c973efd4c248d4c48e1",
+  "test-data/tabular_to_fasta_out1.fasta": "ef90b69fcf3445f96f8d0aa2f45e5c27f2d095cc9f6381bccf34c7ef8b1d0205"
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "owner": "devteam",
+  "name": "emboss_5",
+  "tool_shed": "toolshed.g2.bx.psu.edu",
+  "tools_used_from_repo": [
+    "EMBOSS: revseq82 5.0.0",
+    "EMBOSS: transeq101 5.0.0"
+  ],
+  "changeset_revision": "ce385837c160",
+  "changeset_node": "ce385837c1604e3ee689d689a36429945d9d6c69",
+  "numeric_revision": 17,
+  "changeset_date": "2020-11-20 16:51 +0000",
+  "changeset_description": "\"planemo upload for repository https://github.com/galaxyproject/tools-iuc/tree/master/tools/emboss_5 commit 4812c313fd8762b11f7fd002436e3a93b4c67f00\"",
+  "upstream_source": {
+    "repository_url": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/emboss_5",
+    "commit": "4812c313fd8762b11f7fd002436e3a93b4c67f00",
+    "note": "commit taken from the planemo upload message of the Tool Shed changeset"
+  },
+  "requested_archive_url": "https://toolshed.g2.bx.psu.edu/repos/devteam/emboss_5/archive/ce385837c160.tar.gz",
+  "requested_archive_result": "HTTP 403 Forbidden (\"Authentication is required to access this page\") on 2026-12-13; /raw-file/ and /file/ hgweb endpoints also 403",
+  "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/emboss_5  (official Tool Shed Mercurial endpoint, anonymous) ; hg archive -r ce385837c160 -t tgz --prefix emboss_5-ce385837c160/ emboss_5-ce385837c160.tar.gz",
+  "mercurial_version": "7.2.6 (PyPI, isolated venv in scratchpad)",
+  "archive_file": "emboss_5-ce385837c160.tar.gz",
+  "archive_sha256": "d6806c1d32d3e6c784e4d5d13edaa8da01842d8fc73ae55cc37369a1e2c8c4b0",
+  "archive_size_bytes": 113204,
+  "archive_note": "Archive generated locally by `hg archive` from the official Tool Shed repo at the pinned changeset; bytes are not those served by the Tool Shed /archive/ endpoint (which now requires login). Use tree_sha256 / per-file sha256 to verify content.",
+  "extracted_to": "src/emboss_5-ce385837c160/",
+  "tree_sha256": "7c80170ec562ccd95c6c8f16c137d21fe4c3583a5a60e1d89b6195f3d1de6921",
+  "tree_sha256_definition": "sha256 over sorted lines \"<relpath>\\0<sha256(file)>\\n\" for every file under src/<name>-<changeset>/ (includes .hg_archival.txt)",
+  "file_count": 198,
+  "files": "omitted (>40 files); see tree_sha256",
+  "tool_shed_tip_at_retrieval": {
+    "numeric_revision": 19,
+    "node": "b60d6f1d72a9a2bf4e72f5a31e86b66dbda7c273",
+    "date": "2026-08-05 00:16 +0000"
+  },
+  "retrieved_at": "2026-12-13T21:22:14Z",
+  "executed": "nothing from this repository was executed"
+}

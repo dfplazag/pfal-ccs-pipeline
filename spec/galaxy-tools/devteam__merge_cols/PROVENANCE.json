@@ -1,0 +1,41 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "devteam",
+ "name": "merge_cols",
+ "changeset_revision": "dd40b1e9eebe",
+ "changeset_node": "dd40b1e9eebec15526b1b1731775d4e40e3d5d35",
+ "changeset_local_rev": 2,
+ "changeset_date": "2020-06-03 10:22 -0400",
+ "changeset_description": "\"planemo upload for repository https://github.com/galaxyproject/tools-devteam/tree/master/tools/merge_cols commit dc2e3b631f515e905d5645baa4fb49df8e8cc0d5\"",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/merge_cols",
+  "commit": "dc2e3b631f515e905d5645baa4fb49df8e8cc0d5"
+ },
+ "toolshed_repository_api": {
+  "id": "ca858c4c28f5b301",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-devteam/tree/master/tools/merge_cols",
+  "homepage_url": null,
+  "description": "Merge columns together."
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "ae7843d06f8f",
+  "date": "2020-07-16 04:37 -0400"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/devteam/merge_cols/archive/dd40b1e9eebe.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/merge_cols (Mercurial wire protocol, anonymous) then hg archive -r dd40b1e9eebe -t tgz --prefix merge_cols-dd40b1e9eebe/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "merge_cols-dd40b1e9eebe.tar.gz",
+ "archive_sha256": "1ec68c6e9fdbceac1a6d4ce06a2547b83f7a8a5fdd26e117c9e0de23ae1ed6f7",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "8f6d6807ff9d8ebf2930db319ec1f538c1f6179f26e241c56e769a6adf853a0a",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "e7ed38e2b522d568a340540f1c6054c8feb77ffbb9d20fb6a9f7c394fefc263e",
+  "mergeCols.py": "572e1b1b59e223534d24aa5712fad1a88cc32ab441a5d3a08a9ba93fd116a0b1",
+  "mergeCols.xml": "811495645a60897259c46c888eee501ea870dcaea8af2f4e7b20b807c90cd089",
+  "test-data/1.bed": "806422b92657d4312e98a130380cdc1ba04702c3e451c2c3d7a2259b983dd744",
+  "test-data/mergeCols.dat": "6b43830f857990acaa0b004df3f7a5dde98e31ba5ef39b443caa8a8161430510"
+ }
+}

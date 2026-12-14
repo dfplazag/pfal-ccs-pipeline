@@ -1,0 +1,4 @@
+{
+ "cmd": "python 'iedb_api.py' --prediction=mhcii --method=recommended -A 'entered_alleles' -l '15' -i 'seq_fasta.dat' -o 'outputs/output'",
+ "entered_alleles": "DRB1*03:01,15\nDRB1*07:01,15\nDRB1*15:01,15\nDRB3*01:01,15\nDRB3*02:02,15\nDRB4*01:01,15\nDRB5*01:01,15\n"
+}

@@ -1,0 +1,3 @@
+Database: Rhodopsin nucleotides
+	6 sequences; 10,296 total bases
+

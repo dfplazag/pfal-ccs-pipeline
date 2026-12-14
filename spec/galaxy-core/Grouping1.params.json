@@ -1,0 +1,292 @@
+{
+ "tool_id": "Grouping1",
+ "pinned_versions_in_ga": [
+  "2.1.4"
+ ],
+ "n_steps": 12,
+ "n_distinct_parameter_sets": 6,
+ "parameter_sets": [
+  {
+   "params": {
+    "groupcol": "1",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "1",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf1",
+     "step": 6,
+     "label": "Reads_per_sample_prefilter",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "5.output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "groupcol": "2",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "2",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 129,
+     "label": "csp_seq_readcount",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "125.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "groupcol": "2",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "1",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 199,
+     "label": "csp_counts_13mers_12aa_overlap",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "195.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 399,
+     "label": "msp2_counts_13mers_12aa_overlap",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "395.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "groupcol": "31",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "1",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 202,
+     "label": "glurp_sizevar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "197.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 205,
+     "label": "msp2_sizevar_readcount",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "200.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 207,
+     "label": "msp1_sizevar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "203.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 322,
+     "label": "msp2_sizevar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "318.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "groupcol": "32",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "1",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 247,
+     "label": "glurp_seqvar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "242.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 252,
+     "label": "msp1_seqvar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "248.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "groupcol": "39",
+    "ignorecase": false,
+    "ignorelines": null,
+    "input1": "<connected>",
+    "operations": [
+     {
+      "__index__": 0,
+      "optype": "length",
+      "opcol": "1",
+      "opround": "no",
+      "opdefault": null
+     }
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 250,
+     "label": "msp2_seqvar_readcount",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "245.split_output"
+       ]
+      }
+     ]
+    },
+    {
+     "workflow": "wf2",
+     "step": 343,
+     "label": "msp2_seqvar_readcount_r2",
+     "map_over": "list",
+     "inputs": [
+      {
+       "input": "input1",
+       "from": [
+        "341.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

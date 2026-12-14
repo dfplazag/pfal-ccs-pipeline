@@ -1,0 +1,1108 @@
+{
+ "tool_short_id": "table_compute",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/iuc/table_compute/table_compute/1.2.4+galaxy1"
+ ],
+ "tool_versions": [
+  "1.2.4+galaxy1"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "56a8da1f2243",
+  "name": "table_compute",
+  "owner": "iuc",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 19,
+ "n_distinct_param_sets": 7,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "table_compute#1",
+   "n_steps": 1,
+   "params": {
+    "out_opts": [
+     "output_headers_row"
+    ],
+    "precision": "6",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": [
+      "has_row_names"
+     ],
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 4,
+      "general": {
+       "__current_case__": 3,
+       "fulltable_custom_expr": "table / table.sum(0)",
+       "use": "custom"
+      },
+      "mode": "fulltable"
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 6,
+     "narm": false,
+     "out_headers_row": true,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": null,
+       "row_names": 0,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "fulltable",
+      "mode": "custom",
+      "fulltable_customop": "table / table.sum(0)"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.6f",
+     "header": false,
+     "index": true,
+     "quoting": "csv.QUOTE_NONE"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 133,
+     "label": "csp_seq_readcov",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 129,
+        "label": "csp_seq_readcount",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "csp_seq_readcov"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#2",
+   "n_steps": 8,
+   "params": {
+    "out_opts": [
+     "output_headers_row"
+    ],
+    "precision": "10",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": [
+      "has_row_names"
+     ],
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 4,
+      "general": {
+       "__current_case__": 3,
+       "fulltable_custom_expr": "table / table.sum(0)",
+       "use": "custom"
+      },
+      "mode": "fulltable"
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 10,
+     "narm": false,
+     "out_headers_row": true,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": null,
+       "row_names": 0,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "fulltable",
+      "mode": "custom",
+      "fulltable_customop": "table / table.sum(0)"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.10f",
+     "header": false,
+     "index": true,
+     "quoting": "csv.QUOTE_NONE"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 206,
+     "label": "glurp_sizevar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 202,
+        "label": "glurp_sizevar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "glurp_sizevar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 208,
+     "label": "msp2_sizevar_readcov",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 205,
+        "label": "msp2_sizevar_readcount",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_sizevar_readcov"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 210,
+     "label": "msp1_sizevar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 207,
+        "label": "msp1_sizevar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp1_sizevar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 251,
+     "label": "glurp_seqvar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 247,
+        "label": "glurp_seqvar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "glurp_seqvar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 253,
+     "label": "msp2_seqvar_readcov",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 250,
+        "label": "msp2_seqvar_readcount",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_seqvar_readcov"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 255,
+     "label": "msp1_seqvar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 252,
+        "label": "msp1_seqvar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp1_seqvar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 325,
+     "label": "msp2_sizevar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 322,
+        "label": "msp2_sizevar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_sizevar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 344,
+     "label": "msp2_seqvar_readcov_r2",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 343,
+        "label": "msp2_seqvar_readcount_r2",
+        "tool": "Grouping1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_seqvar_readcov_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#3",
+   "n_steps": 6,
+   "params": {
+    "out_opts": [
+     "ignore_nas",
+     "output_headers_row"
+    ],
+    "precision": "6",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": [
+      "has_col_names",
+      "has_row_names"
+     ],
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 3,
+      "dimension": "0",
+      "matrixapply_func": {
+       "__current_case__": 4,
+       "vector_op": "count"
+      },
+      "mode": "matrixapply"
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 6,
+     "narm": true,
+     "out_headers_row": true,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": 0,
+       "row_names": 0,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "matrixapply",
+      "matrixapply_dimension": 0,
+      "matrixapply_custom": false,
+      "matrixapply_custom_func": null,
+      "matrixapply_op": "count"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=True, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.6f",
+     "header": false,
+     "index": true,
+     "quoting": "csv.QUOTE_MINIMAL (default)"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 221,
+     "label": "glurp_sizevar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 217,
+        "label": "glurp_sizevar-based_MOI_matrix_GNF_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp1_sizevar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 234,
+     "label": "msp1_sizevar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 227,
+        "label": "sizevar-based_MOI_matrix_K1_MAD20_RO33_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp1_sizevar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 266,
+     "label": "glurp_seqvar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 262,
+        "label": "glurp_seqvar-based_MOI_matrix_GNF_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "glurp_seqvar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 274,
+     "label": "msp1_seqvar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 268,
+        "label": "msp1_seqvar-based_MOI_matrix_K1_MAD20_RO33_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp1_seqvar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 336,
+     "label": "msp2_Sizevar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 332,
+        "label": "msp2_sizevar-based_MOI_matrix_IC_FC27_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_Sizevar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 350,
+     "label": "msp2_Seqvar-based_MOI_per_sample",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 347,
+        "label": "msp2_seqvar-based_MOI_matrix_IC_FC27_post_thresholding",
+        "tool": "collection_column_join",
+        "output": "tabular_output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_Seqvar-based_MOI_per_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#4",
+   "n_steps": 1,
+   "params": {
+    "out_opts": null,
+    "precision": "6",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": null,
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 1,
+      "mode": "select",
+      "select_cols_wanted": "1:35",
+      "select_keepdupe": [
+       "select_cols_keepdupe",
+       "select_rows_keepdupe"
+      ],
+      "select_rows_wanted": ""
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 6,
+     "narm": false,
+     "out_headers_row": false,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": null,
+       "row_names": false,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "select",
+      "select_cols_unique": true,
+      "select_rows_unique": true,
+      "select_cols_wanted": "1:35",
+      "select_rows_wanted": null
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.6f",
+     "header": false,
+     "index": false,
+     "quoting": "csv.QUOTE_NONE"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 313,
+     "label": "msp2_removes_noisy_reads_from_library_prefiltering_round2_c1_to_c35",
+     "name": "Table Compute",
+     "annotation": "C35_tabular_w_noise_reduction",
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 308,
+        "label": "msp2_removes_noisy_reads_from_library_prefiltering_round2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "msp2_removes_noisy_reads_from_library_prefiltering_round2_c1_to_c35"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#5",
+   "n_steps": 1,
+   "params": {
+    "out_opts": null,
+    "precision": "20",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": [
+      "has_row_names"
+     ],
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 3,
+      "dimension": "0",
+      "matrixapply_func": {
+       "__current_case__": 6,
+       "vector_op": "mean"
+      },
+      "mode": "matrixapply"
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 20,
+     "narm": false,
+     "out_headers_row": false,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": null,
+       "row_names": 0,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "matrixapply",
+      "matrixapply_dimension": 0,
+      "matrixapply_custom": false,
+      "matrixapply_custom_func": null,
+      "matrixapply_op": "mean"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.20f",
+     "header": false,
+     "index": false,
+     "quoting": "csv.QUOTE_MINIMAL (default)"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf1_msp2_genotyping_renaming_cov_threshold_20250628.ga",
+     "step_id": 8,
+     "label": "Mean_negative",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 7,
+        "label": null,
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "Mean_water_control"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#6",
+   "n_steps": 1,
+   "params": {
+    "out_opts": null,
+    "precision": "20",
+    "singtabop": {
+     "__current_case__": 0,
+     "adv": {
+      "header": null,
+      "nrows": null,
+      "skip_blank_lines": true,
+      "skipfooter": null
+     },
+     "col_row_names": [
+      "has_row_names"
+     ],
+     "input": "<connected>",
+     "use_type": "single",
+     "user": {
+      "__current_case__": 3,
+      "dimension": "0",
+      "matrixapply_func": {
+       "__current_case__": 8,
+       "vector_op": "std"
+      },
+      "mode": "matrixapply"
+     }
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 20,
+     "narm": false,
+     "out_headers_row": false,
+     "out_headers_col": false,
+     "user_mode": "single"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<input>",
+       "header": null,
+       "row_names": 0,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "user_mode_single": "matrixapply",
+      "matrixapply_dimension": 0,
+      "matrixapply_custom": false,
+      "matrixapply_custom_func": null,
+      "matrixapply_op": "std"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.20f",
+     "header": false,
+     "index": false,
+     "quoting": "csv.QUOTE_MINIMAL (default)"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf1_msp2_genotyping_renaming_cov_threshold_20250628.ga",
+     "step_id": 9,
+     "label": "SD_negative",
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|input": [
+       {
+        "step": 7,
+        "label": null,
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "SD_water_control"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "table_compute#7",
+   "n_steps": 1,
+   "params": {
+    "out_opts": null,
+    "precision": "20",
+    "singtabop": {
+     "__current_case__": 1,
+     "fulltable_custom_expr": "table1 + (table2 * 2)",
+     "tables": [
+      {
+       "__index__": 0,
+       "adv": {
+        "header": null,
+        "nrows": null,
+        "skip_blank_lines": true,
+        "skipfooter": null
+       },
+       "col_row_names": null,
+       "input": "<connected>"
+      },
+      {
+       "__index__": 1,
+       "adv": {
+        "header": null,
+        "nrows": null,
+        "skip_blank_lines": true,
+        "skipfooter": null
+       },
+       "col_row_names": null,
+       "input": "<connected>"
+      }
+     ],
+     "use_type": "multiple"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "cp '<userconf>' ./userconfig.py && cp '$TOOL_DIR/scripts/safety.py' ./safety.py && cp '$TOOL_DIR/scripts/table_compute.py' ./table_compute.py && python ./table_compute.py",
+    "userconfig.Default": {
+     "reader_skip": 0,
+     "precision": 20,
+     "narm": false,
+     "out_headers_row": false,
+     "out_headers_col": false,
+     "user_mode": "multiple"
+    },
+    "userconfig.Data": {
+     "tables": [
+      {
+       "file": "<tables_0.input>",
+       "header": null,
+       "row_names": false,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      },
+      {
+       "file": "<tables_1.input>",
+       "header": null,
+       "row_names": false,
+       "skipfooter": 0,
+       "skip_blank_lines": true,
+       "nrows": null
+      }
+     ],
+     "params": {
+      "fulltable_customop": "table1 + (table2 * 2)"
+     }
+    },
+    "read_csv_call": "pd.read_csv(file, header=<header>, index_col=<row_names>, keep_default_na=False, nrows=<nrows>, skipfooter=<skipfooter>, skip_blank_lines=<skip_blank_lines>, sep='\\t')",
+    "to_csv_call": {
+     "sep": "\\t",
+     "float_format": "%.20f",
+     "header": false,
+     "index": false,
+     "quoting": "csv.QUOTE_MINIMAL (default)"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf1_msp2_genotyping_renaming_cov_threshold_20250628.ga",
+     "step_id": 10,
+     "label": null,
+     "name": "Table Compute",
+     "annotation": null,
+     "input_connections": {
+      "singtabop|tables_0|input": [
+       {
+        "step": 8,
+        "label": "Mean_negative",
+        "tool": "table_compute",
+        "output": "table"
+       }
+      ],
+      "singtabop|tables_1|input": [
+       {
+        "step": 9,
+        "label": "SD_negative",
+        "tool": "table_compute",
+        "output": "table"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActiontable": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "table",
+       "action_arguments": {
+        "newname": "Sample_read_cov_threshold"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "table"
+     ]
+    }
+   ]
+  }
+ ]
+}

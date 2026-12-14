@@ -1,0 +1,9 @@
+{
+ "how": {
+  "how_select": "tabular",
+  "__current_case__": 1,
+  "labels": "<connected>",
+  "strict": false
+ },
+ "input": "<connected>"
+}

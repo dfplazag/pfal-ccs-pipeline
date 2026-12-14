@@ -1,0 +1,515 @@
+{
+ "tool_short_id": "Add_a_column1",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/devteam/column_maker/Add_a_column1/2.1"
+ ],
+ "tool_versions": [
+  "2.1"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "aff5135563c6",
+  "name": "column_maker",
+  "owner": "devteam",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 10,
+ "n_distinct_param_sets": 5,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "Add_a_column1#1",
+   "n_steps": 1,
+   "params": {
+    "avoid_scientific_notation": true,
+    "error_handling": {
+     "auto_col_types": true,
+     "fail_on_non_existent_columns": true,
+     "non_computable": {
+      "__current_case__": 0,
+      "action": "--fail-on-non-computable"
+     }
+    },
+    "input": "<connected>",
+    "ops": {
+     "__current_case__": 0,
+     "expressions": [
+      {
+       "__index__": 0,
+       "add_column": {
+        "__current_case__": 0,
+        "mode": "",
+        "pos": ""
+       },
+       "cond": "((((c10-c9)/abs(c10-c9))*(c20-c9))/(abs((c10-c9)/abs(c10-c9))))+4"
+      }
+     ],
+     "header_lines_select": "no"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/column_maker.py' --column-types <input.metadata.column_types, comma-joined, e.g. str,int,float> --avoid-scientific-notation --file '<expressions_file>' --fail-on-non-existent-columns --fail-on-non-computable '<input>' '<out_file1>'",
+    "expressions_file_lines (after strip)": [
+     "((((c10-c9)/abs(c10-c9))*(c20-c9))/(abs((c10-c9)/abs(c10-c9))))+4;;"
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 127,
+     "label": "glurp_Sizevar_calculation_C24",
+     "name": "Compute",
+     "annotation": "The formula ends on plus 4 to account for the shorter version (shorter by 3 bp in the 5 prime end of the oligo) of the GF4 oligo used to amplify and barcode glurp ",
+     "input_connections": {
+      "input": [
+       {
+        "step": 121,
+        "label": "glurp_GF4_plus_GNF_sizevar_Blast_hits",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_Sizevar_calculation_C24"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "Add_a_column1#2",
+   "n_steps": 2,
+   "params": {
+    "avoid_scientific_notation": true,
+    "error_handling": {
+     "auto_col_types": true,
+     "fail_on_non_existent_columns": true,
+     "non_computable": {
+      "__current_case__": 0,
+      "action": "--fail-on-non-computable"
+     }
+    },
+    "input": "<connected>",
+    "ops": {
+     "__current_case__": 0,
+     "expressions": [
+      {
+       "__index__": 0,
+       "add_column": {
+        "__current_case__": 0,
+        "mode": "",
+        "pos": ""
+       },
+       "cond": "((((c10-c9)/abs(c10-c9))*(c20-c9))/(abs((c10-c9)/abs(c10-c9))))+1"
+      }
+     ],
+     "header_lines_select": "no"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/column_maker.py' --column-types <input.metadata.column_types, comma-joined, e.g. str,int,float> --avoid-scientific-notation --file '<expressions_file>' --fail-on-non-existent-columns --fail-on-non-computable '<input>' '<out_file1>'",
+    "expressions_file_lines (after strip)": [
+     "((((c10-c9)/abs(c10-c9))*(c20-c9))/(abs((c10-c9)/abs(c10-c9))))+1;;"
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 130,
+     "label": "msp2_Sizevar_calculation_C24",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 126,
+        "label": "msp2_All_PCR_products",
+        "tool": "cat1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_Sizevar_calculation_C24"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 132,
+     "label": "msp1_Sizevar_calculation_C24",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 128,
+        "label": "All_msp1_PCR_products",
+        "tool": "cat1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_Sizevar_calculation_C24"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "Add_a_column1#3",
+   "n_steps": 3,
+   "params": {
+    "avoid_scientific_notation": true,
+    "error_handling": {
+     "auto_col_types": true,
+     "fail_on_non_existent_columns": true,
+     "non_computable": {
+      "__current_case__": 0,
+      "action": "--fail-on-non-computable"
+     }
+    },
+    "input": "<connected>",
+    "ops": {
+     "__current_case__": 0,
+     "expressions": [
+      {
+       "__index__": 0,
+       "add_column": {
+        "__current_case__": 0,
+        "mode": "",
+        "pos": ""
+       },
+       "cond": "(c10-c9)/abs(c10-c9)"
+      }
+     ],
+     "header_lines_select": "no"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/column_maker.py' --column-types <input.metadata.column_types, comma-joined, e.g. str,int,float> --avoid-scientific-notation --file '<expressions_file>' --fail-on-non-existent-columns --fail-on-non-computable '<input>' '<out_file1>'",
+    "expressions_file_lines (after strip)": [
+     "(c10-c9)/abs(c10-c9);;"
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 131,
+     "label": "glurp_Rvstrand_calculation_C25",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 127,
+        "label": "glurp_Sizevar_calculation_C24",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_Rvstrand_calculation_C25"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 134,
+     "label": "msp2_Rvstrand_calculation_C25",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 130,
+        "label": "msp2_Sizevar_calculation_C24",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_Rvstrand_calculation_C25"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 136,
+     "label": "msp1_Rvstrand_calculation_C25",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 132,
+        "label": "msp1_Sizevar_calculation_C24",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_Rvstrand_calculation_C25"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "Add_a_column1#4",
+   "n_steps": 3,
+   "params": {
+    "avoid_scientific_notation": true,
+    "error_handling": {
+     "auto_col_types": true,
+     "fail_on_non_existent_columns": true,
+     "non_computable": {
+      "__current_case__": 0,
+      "action": "--fail-on-non-computable"
+     }
+    },
+    "input": "<connected>",
+    "ops": {
+     "__current_case__": 0,
+     "expressions": [
+      {
+       "__index__": 0,
+       "add_column": {
+        "__current_case__": 0,
+        "mode": "",
+        "pos": ""
+       },
+       "cond": "(c21-c20)/abs(c21-c20)"
+      }
+     ],
+     "header_lines_select": "no"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/column_maker.py' --column-types <input.metadata.column_types, comma-joined, e.g. str,int,float> --avoid-scientific-notation --file '<expressions_file>' --fail-on-non-existent-columns --fail-on-non-computable '<input>' '<out_file1>'",
+    "expressions_file_lines (after strip)": [
+     "(c21-c20)/abs(c21-c20);;"
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 135,
+     "label": "glurp_Fwstrand_calculation_C26",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 131,
+        "label": "glurp_Rvstrand_calculation_C25",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "glurp_Fwstrand_calculation_C26"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 138,
+     "label": "msp2_Fwstrand_calculation_C26",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 134,
+        "label": "msp2_Rvstrand_calculation_C25",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_Fwstrand_calculation_C26"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 140,
+     "label": "msp1_Fwstrand_calculation_C26",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 136,
+        "label": "msp1_Rvstrand_calculation_C25",
+        "tool": "Add_a_column1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp1_Fwstrand_calculation_C26"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "Add_a_column1#5",
+   "n_steps": 1,
+   "params": {
+    "avoid_scientific_notation": false,
+    "error_handling": {
+     "auto_col_types": true,
+     "fail_on_non_existent_columns": true,
+     "non_computable": {
+      "__current_case__": 0,
+      "action": "--fail-on-non-computable"
+     }
+    },
+    "input": "<connected>",
+    "ops": {
+     "__current_case__": 0,
+     "expressions": [
+      {
+       "__index__": 0,
+       "add_column": {
+        "__current_case__": 0,
+        "mode": "",
+        "pos": ""
+       },
+       "cond": "c24-c23"
+      }
+     ],
+     "header_lines_select": "no"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/column_maker.py' --column-types <input.metadata.column_types, comma-joined, e.g. str,int,float> --file '<expressions_file>' --fail-on-non-existent-columns --fail-on-non-computable '<input>' '<out_file1>'",
+    "expressions_file_lines (after strip)": [
+     "c24-c23;;"
+    ]
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 293,
+     "label": "msp2_calculates_length_diff_between_query_and_subject_c26",
+     "name": "Compute",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 290,
+        "label": "msp2_blast_noise_reduction",
+        "tool": "ncbi_blastn_wrapper",
+        "output": "output1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionout_file1": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "out_file1",
+       "action_arguments": {
+        "newname": "msp2_calculates_length_diff_between_query_and_subject_c26"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "out_file1"
+     ]
+    }
+   ]
+  }
+ ]
+}

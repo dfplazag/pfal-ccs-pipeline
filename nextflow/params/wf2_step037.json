@@ -1,0 +1,51 @@
+{
+ "comment_char": true,
+ "input": "<connected>",
+ "linefilters": [
+  {
+   "__index__": 0,
+   "filter": {
+    "filter_type": "select_columns",
+    "__current_case__": 9,
+    "columns": "3,1,2,4,6,3"
+   }
+  },
+  {
+   "__index__": 1,
+   "filter": {
+    "filter_type": "regex",
+    "__current_case__": 8,
+    "regex_pattern": "^AGAAGCTTTAGAAGATGCAGTATTG",
+    "regex_action": "include_find"
+   }
+  },
+  {
+   "__index__": 2,
+   "filter": {
+    "filter_type": "regex",
+    "__current_case__": 8,
+    "regex_pattern": "GATCCACTTGAATTAGAATACTATTTAAG$",
+    "regex_action": "include_find"
+   }
+  },
+  {
+   "__index__": 3,
+   "filter": {
+    "filter_type": "select_columns",
+    "__current_case__": 9,
+    "columns": "5,6"
+   }
+  },
+  {
+   "__index__": 4,
+   "filter": {
+    "filter_type": "replace",
+    "__current_case__": 11,
+    "column": "2",
+    "regex_pattern": "GATCCACTTGAATTAGAATACTATTTAAG",
+    "regex_replace": "",
+    "add": null
+   }
+  }
+ ]
+}

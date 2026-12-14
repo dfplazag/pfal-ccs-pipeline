@@ -1,0 +1,500 @@
+{
+ "tool_short_id": "tp_split_on_column",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/bgruening/split_file_on_column/tp_split_on_column/0.6"
+ ],
+ "tool_versions": [
+  "0.6"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "ff2a81aa3f08",
+  "name": "split_file_on_column",
+  "owner": "bgruening",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 14,
+ "n_distinct_param_sets": 4,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "tp_split_on_column#1",
+   "n_steps": 5,
+   "params": {
+    "column": "1",
+    "include_header": false,
+    "infile": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "mkdir tmp_out && awk -F'\\t' '{print >> \"tmp_out/\"$1\".<ext>\" }' '<infile>'",
+    "note": "<ext> = extension of the input dataset (here always \"tabular\"); outputs discovered from tmp_out/ with pattern __name_and_ext__, sorted by filename (lexical)"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 74,
+     "label": "msp2_Blastres_split_by_oligo",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 67,
+        "label": "msp2_Sizevar_blast_12columns_alloligos",
+        "tool": "ncbi_blastn_wrapper",
+        "output": "output1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_Blastres_split_collection_by_oligo"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 75,
+     "label": "glurp_Blastres_split_by_oligo",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 69,
+        "label": "glurp_Sizevar_blast_12columns_alloligos",
+        "tool": "ncbi_blastn_wrapper",
+        "output": "output1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "glurp_Blastres_split_by_oligo"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 76,
+     "label": "msp1_Blastres_split_by_oligo",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 71,
+        "label": "msp1_Sizevar_blast_12columns_alloligos",
+        "tool": "ncbi_blastn_wrapper",
+        "output": "output1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp1_Blastres_split_collection_by_oligo"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 195,
+     "label": "csp_split_by_all_protvars_in_lib",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 190,
+        "label": "csp_tabular_13mers_12aa_overlap",
+        "tool": "fasta2tab",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "csp_split_by_all_protvars_in_lib"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 395,
+     "label": "msp2_split_by_all_protvars_in_lib",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 390,
+        "label": "msp2_tabular_13mers_12aa_overlap",
+        "tool": "fasta2tab",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_split_by_all_protvars_in_lib"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tp_split_on_column#2",
+   "n_steps": 1,
+   "params": {
+    "column": "3",
+    "include_header": false,
+    "infile": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "mkdir tmp_out && awk -F'\\t' '{print >> \"tmp_out/\"$3\".<ext>\" }' '<infile>'",
+    "note": "<ext> = extension of the input dataset (here always \"tabular\"); outputs discovered from tmp_out/ with pattern __name_and_ext__, sorted by filename (lexical)"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 125,
+     "label": "splits_csp_seqs_by_sample",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 104,
+        "label": "removes_csp_utrs",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "splits_csp_seqs_by_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tp_split_on_column#3",
+   "n_steps": 4,
+   "params": {
+    "column": "28",
+    "include_header": false,
+    "infile": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "mkdir tmp_out && awk -F'\\t' '{print >> \"tmp_out/\"$28\".<ext>\" }' '<infile>'",
+    "note": "<ext> = extension of the input dataset (here always \"tabular\"); outputs discovered from tmp_out/ with pattern __name_and_ext__, sorted by filename (lexical)"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 197,
+     "label": "glurp_split_by_sample_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 192,
+        "label": "glurp_creates_C35_w_full_msp2_posstrand",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "glurp_split_by_sample_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 200,
+     "label": "msp2_split_by_sample",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 196,
+        "label": "msp2_creates_C35_w_full_msp2_posstrand",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_split_by_sample"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 203,
+     "label": "msp1_split_by_sample_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 198,
+        "label": "msp1_creates_C35_w_full_msp2_posstrand",
+        "tool": "mergeCols1",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp1_split_by_sample_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 318,
+     "label": "msp2_split_by_sample_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 313,
+        "label": "msp2_removes_noisy_reads_from_library_prefiltering_round2_c1_to_c35",
+        "tool": "table_compute",
+        "output": "table"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_split_by_sample_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "tp_split_on_column#4",
+   "n_steps": 4,
+   "params": {
+    "column": "2",
+    "include_header": false,
+    "infile": "<connected>"
+   },
+   "resolved": {
+    "galaxy_command": "mkdir tmp_out && awk -F'\\t' '{print >> \"tmp_out/\"$2\".<ext>\" }' '<infile>'",
+    "note": "<ext> = extension of the input dataset (here always \"tabular\"); outputs discovered from tmp_out/ with pattern __name_and_ext__, sorted by filename (lexical)"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 242,
+     "label": "glurp_split_by_sample_postsizevar_readcov_thresholding_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 236,
+        "label": "glurp_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "glurp_split_by_sample_postsizevar_readcov_thresholding_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 245,
+     "label": "msp2_split_by_sample_postsizevar_readcov_thresholding",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 241,
+        "label": "msp2_reads_passing_sizevar_thresholding",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_split_by_sample_postsizevar_readcov_thresholding"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 248,
+     "label": "msp1_split_by_sample_postsizevar_readcov_thresholding_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 244,
+        "label": "msp1_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp1_split_by_sample_postsizevar_readcov_thresholding_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 341,
+     "label": "msp2_split_by_sample_postsizevar_readcov_thresholding_r2",
+     "name": "Split by group",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 340,
+        "label": "msp2_reads_passing_sizevar_thresholding_r2",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionsplit_output": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "split_output",
+       "action_arguments": {
+        "newname": "msp2_split_by_sample_postsizevar_readcov_thresholding_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "split_output"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "comment_char": true,
+ "input": "<connected>",
+ "linefilters": [
+  {
+   "__index__": 0,
+   "filter": {
+    "filter_type": "select_columns",
+    "__current_case__": 9,
+    "columns": "11,8,9,7,39,40,37,4"
+   }
+  }
+ ]
+}

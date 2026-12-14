@@ -1,0 +1,57 @@
+{
+ "tool_shed": "toolshed.g2.bx.psu.edu",
+ "owner": "devteam",
+ "name": "column_maker",
+ "changeset_revision": "aff5135563c6",
+ "changeset_node": "aff5135563c6ce208bd7a513c3dba8721b28354d",
+ "changeset_local_rev": 10,
+ "changeset_date": "2024-08-22 08:25 +0000",
+ "changeset_description": "planemo upload for repository https://github.com/galaxyproject/tools-iuc/tree/master/tools/column_maker commit 06a92568f3409b035fd8a08725db20933d8d15e6",
+ "upstream_source": {
+  "repository": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/column_maker",
+  "commit": "06a92568f3409b035fd8a08725db20933d8d15e6"
+ },
+ "toolshed_repository_api": {
+  "id": "a67e145c774d3a54",
+  "remote_repository_url": "https://github.com/galaxyproject/tools-iuc/tree/main/tools/column_maker",
+  "homepage_url": "https://github.com/galaxyproject/tools-iuc/tree/master/tools/column_maker",
+  "description": "Compute an expression on every row"
+ },
+ "toolshed_tip_at_retrieval": {
+  "changeset": "b6236eb1a50b",
+  "date": "2026-10-21 21:07 +0000"
+ },
+ "archive_url_requested": "https://toolshed.g2.bx.psu.edu/repos/devteam/column_maker/archive/aff5135563c6.tar.gz",
+ "archive_url_result": "HTTP 403 \"Authentication is required to access this page\" (Tool Shed hgweb archive/raw-file endpoints now require login; retrieved 2026-12-13)",
+ "retrieval_method": "hg clone -U https://toolshed.g2.bx.psu.edu/repos/devteam/column_maker (Mercurial wire protocol, anonymous) then hg archive -r aff5135563c6 -t tgz --prefix column_maker-aff5135563c6/ (Mercurial 7.2.6); archive extracted here with --strip-components=1",
+ "archive_file": "column_maker-aff5135563c6.tar.gz",
+ "archive_sha256": "4facbac68d4066d1401ac99049b20ae3113a86c79d02262b0ed650143ec2fe58",
+ "archive_note": "sha256 is of the archive generated locally by `hg archive` from the Tool Shed hg repository at the exact changeset node above (equivalent content to the hgweb /archive/ endpoint; re-running hg archive is NOT byte-deterministic (gzip/tar timestamps), so this archive hash only identifies the copy made on retrieval day). Use content_manifest_sha256 / files_sha256 (deterministic) to verify content.",
+ "retrieved_on": "2026-12-13",
+ "executed": false,
+ "content_manifest_sha256": "2381385d71ac57ddfeae3e44d6c2147f1d3ff2dc7fbb3100dbe2ac8676a2b7f7",
+ "content_manifest_definition": "sha256 of the text made of one line per file, sorted by path: \"<sha256>  <relative path>\\n\" (PROVENANCE.json and _requirements/ excluded)",
+ "files_sha256": {
+  ".hg_archival.txt": "aef37bb457f3c7a8ef9643f6fcfdcb1e5adf15e9067544f3bdb9ab1d5bb575c4",
+  "column_maker.py": "93ea013d1de06bb5ac91972bbba6f69fb19b025b6b0751e62f2bb82cbf1fe2e8",
+  "column_maker.xml": "db39108fb1715c4e535b9c46c4aa3fe8ec88ce63cb3584dd629e8fc2db38300f",
+  "test-data/1.bed": "806422b92657d4312e98a130380cdc1ba04702c3e451c2c3d7a2259b983dd744",
+  "test-data/1.header.tsv": "76b25b29e663de6e94e6767b55dfc9bdd87b15dc68ed5ab59578e4f8b54adf1c",
+  "test-data/1.interval": "68e72475bc4c6be168afdcac302ce6995c19ec7f33b194e768875985672a4b25",
+  "test-data/1.tab": "bf794518e35d7f1ce3a50b3058c4191bb9401e568fc645d77e10b0f404cf1f22",
+  "test-data/bed12.bed": "916d09d335c99433f09507aaa6b26c1e985965e66383bfafc3352bfab20728f9",
+  "test-data/bed12_modified.bed": "5f417eec1d3c3965b28b135b93358fc175853caf9be56b89576354a4d9560b02",
+  "test-data/bed_from_chrom_pos_ref.bed": "3c4936ff8e271e89e5dada9239197622ed8958a406566bb312f5ec44465580de",
+  "test-data/chrom_pos_ref.tab": "63e21013a204ed06dfa32d1551eb06792ad01d6cae58519f550ba270c8ace572",
+  "test-data/column_maker_out1.interval": "55b9d54cb8a6319a6c420cce1f1c4a6536dffcdfc0427b330f0556f1b86f1e25",
+  "test-data/column_maker_out2.header.tsv": "2245f02f2654c3d40459faa92013534fe6aea761ee2936714a8d1192f72492dd",
+  "test-data/column_maker_out2.interval": "075ea8522095115f369806ae86b625e4271402ddcb44fa54d7cf483b0370f5bf",
+  "test-data/column_maker_out3.interval": "5fb0694fa7906ee25f2e3c6f6a4f4dcfa1322c768b5524296c38a9940543ec52",
+  "test-data/column_maker_out4.tab": "a40586dbd95574c60e6ba256742fd35e013a09262eeea26fe258bcfe52c3678c",
+  "test-data/column_maker_out5.interval": "895f3dd89dcaec8a9efca45f8198179e6c417e42a7ceb1ed16cc826accf956bd",
+  "test-data/olympics.tsv": "a63d8f42493b73c91a8883a4a030c7bd76127216b34c0fa903145cae134067b7",
+  "test-data/olympics_bmi_out.tab": "f31ef098349b4a9eadbf4572498105487e8e7ecc48bc038bd841d56f3a2b57c7",
+  "test-data/short_line_test.tab": "4c1c66c1479c0574ef1a242309f431fae5abe3a57de237455adfb95ae3f883db",
+  "test-data/short_line_test_out.tab": "27a349eb3f4d42a366cbcfd028736b563c53dbe39778db8c03e357f7d35dda6d"
+ }
+}

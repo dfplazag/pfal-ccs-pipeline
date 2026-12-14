@@ -1,0 +1,323 @@
+{
+ "tool_short_id": "filter_by_fasta_ids",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/galaxyp/filter_by_fasta_ids/filter_by_fasta_ids/2.3"
+ ],
+ "tool_versions": [
+  "2.3"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "dff7df6fcab5",
+  "name": "filter_by_fasta_ids",
+  "owner": "galaxyp",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 6,
+ "n_distinct_param_sets": 5,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "filter_by_fasta_ids#1",
+   "n_steps": 1,
+   "params": {
+    "dedup": true,
+    "header_criteria": {
+     "__current_case__": 0,
+     "header_criteria_select": ""
+    },
+    "input": "<connected>",
+    "output_discarded": false,
+    "sequence_criteria": {
+     "__current_case__": 0,
+     "sequence_criteria_select": ""
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/filter_by_fasta_ids.py' -i '<input>' --dedup -o '<output>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 287,
+     "label": "msp2_unique_dnaseqs_passing_first_round_thresholding_noise_reduction",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 283,
+        "label": "msp2_fasta_reads_postsizevar_postseqvar_thresholding",
+        "tool": "tab2fasta",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_unique_dnaseqs_passing_first_round_thresholding_noise_reduction"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "filter_by_fasta_ids#2",
+   "n_steps": 1,
+   "params": {
+    "dedup": false,
+    "header_criteria": {
+     "__current_case__": 2,
+     "header_criteria_select": "regexp",
+     "regexp": "K1R"
+    },
+    "input": "<connected>",
+    "output_discarded": true,
+    "sequence_criteria": {
+     "__current_case__": 0,
+     "sequence_criteria_select": ""
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/filter_by_fasta_ids.py' -i '<input>' --header_regexp 'K1R' -o '<output>' -d '<discarded>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 306,
+     "label": "msp1_Split_fasta_seqs_into_K1R_and_others",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 303,
+        "label": "msp1_fasta_dnaseqs_pre_MAFFT_wo_root",
+        "tool": "tab2fasta",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp1_Split_fasta_seqs_into_K1R_and_others"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output",
+      "discarded"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "filter_by_fasta_ids#3",
+   "n_steps": 1,
+   "params": {
+    "dedup": false,
+    "header_criteria": {
+     "__current_case__": 2,
+     "header_criteria_select": "regexp",
+     "regexp": "MAD20R"
+    },
+    "input": "<connected>",
+    "output_discarded": true,
+    "sequence_criteria": {
+     "__current_case__": 0,
+     "sequence_criteria_select": ""
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/filter_by_fasta_ids.py' -i '<input>' --header_regexp 'MAD20R' -o '<output>' -d '<discarded>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 310,
+     "label": "msp1_Split_fasta_seqs_into_MAD20_and_RO33",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 306,
+        "label": "msp1_Split_fasta_seqs_into_K1R_and_others",
+        "tool": "filter_by_fasta_ids",
+        "output": "discarded"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp1_Split_fasta_seqs_into_MAD20_and_RO33"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output",
+      "discarded"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "filter_by_fasta_ids#4",
+   "n_steps": 1,
+   "params": {
+    "dedup": false,
+    "header_criteria": {
+     "__current_case__": 0,
+     "header_criteria_select": ""
+    },
+    "input": "<connected>",
+    "output_discarded": true,
+    "sequence_criteria": {
+     "__current_case__": 2,
+     "regexp": "X",
+     "sequence_criteria_select": "regexp"
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/filter_by_fasta_ids.py' -i '<input>' --sequence_regexp 'X' -o '<output>' -d '<discarded>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 359,
+     "label": "msp2_removes_protseqs_w_STOP_codons",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 358,
+        "label": "msp2_protseqs_fasta",
+        "tool": "EMBOSS: transeq101",
+        "output": "out_file1"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "HideDatasetActionoutput": {
+       "action_type": "HideDatasetAction",
+       "output_name": "output",
+       "action_arguments": {}
+      },
+      "RenameDatasetActiondiscarded": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "discarded",
+       "action_arguments": {
+        "newname": "msp2_removes_protseqs_w_STOP_codons"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "discarded"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "filter_by_fasta_ids#5",
+   "n_steps": 2,
+   "params": {
+    "dedup": false,
+    "header_criteria": {
+     "__current_case__": 2,
+     "header_criteria_select": "regexp",
+     "regexp": "FC27R"
+    },
+    "input": "<connected>",
+    "output_discarded": true,
+    "sequence_criteria": {
+     "__current_case__": 0,
+     "sequence_criteria_select": ""
+    }
+   },
+   "resolved": {
+    "galaxy_command": "python '$TOOL_DIR/filter_by_fasta_ids.py' -i '<input>' --header_regexp 'FC27R' -o '<output>' -d '<discarded>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 382,
+     "label": "msp2_Splits_protseq_fasta_for_MAFFT_by_family",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 378,
+        "label": "msp2_protseq_fasta_pre_MAFFT",
+        "tool": "tab2fasta",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_Splits_protseq_fasta_for_MAFFT_by_family"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "discarded",
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 385,
+     "label": "msp2_Split_fasta_seqs_into_FC27_IC",
+     "name": "Filter FASTA",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 380,
+        "label": "msp2_fasta_dnaseqs_pre_MAFFT_wo_root",
+        "tool": "tab2fasta",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_Split_fasta_seqs_into_FC27_IC"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "discarded",
+      "output"
+     ]
+    }
+   ]
+  }
+ ]
+}

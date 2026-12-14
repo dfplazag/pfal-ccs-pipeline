@@ -1,0 +1,12 @@
+diff -r 7ed6dda64a81 -r 8c6526a46319 iedb_api.py
+--- a/iedb_api.py
++++ b/iedb_api.py
+@@ -250,7 +250,7 @@
+     length = ','.join(lengths) if lengths else None
+     method = args.method
+     proteasome = args.proteasome if args.prediction == 'processcing' else None
+-    url = 'http://tools-cluster-interface.iedb.org/tools_api/%s/' %\
++    url = 'https://tools-cluster-interface.iedb.org/tools_api/%s/' %\
+         args.prediction
+ 
+     # results

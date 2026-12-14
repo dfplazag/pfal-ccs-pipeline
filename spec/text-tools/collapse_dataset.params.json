@@ -1,0 +1,338 @@
+{
+ "tool_short_id": "collapse_dataset",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/nml/collapse_collections/collapse_dataset/5.1.0"
+ ],
+ "tool_versions": [
+  "5.1.0"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "90981f86000f",
+  "name": "collapse_collections",
+  "owner": "nml",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 10,
+ "n_distinct_param_sets": 1,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "collapse_dataset#1",
+   "n_steps": 10,
+   "params": {
+    "filename": {
+     "__current_case__": 0,
+     "add_name": true,
+     "place_name": "same_multiple"
+    },
+    "input_list": "<connected>",
+    "one_header": false
+   },
+   "resolved": {
+    "galaxy_command": "( for each element f of the input collection, in collection order: awk '{print \"<f.element_identifier>\\t\"$0} END { if (NR == 0 && NF == 0) { print \"<f.element_identifier>\\t\" } }' \"<f>\"; ) > <output>"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 149,
+     "label": "all_csp_seqvars_called",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 145,
+        "label": "csp_creates_c3_w_line_number",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "all_csp_seqvars_called"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 216,
+     "label": "glurp_all_called_sizevars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 212,
+        "label": "glurp_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "glurp_all_called_sizevars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 219,
+     "label": "msp2_all_called_sizevars_all_samples",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 214,
+        "label": "msp2_sizevars_0_14_cov_threshold_filtered_empty_samples",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_all_called_sizevars_all_samples"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 225,
+     "label": "msp1_all_called_sizevars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 218,
+        "label": "msp1_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp1_all_called_sizevars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 260,
+     "label": "glurp_all_called_seqvars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 257,
+        "label": "glurp_filtered_empty_samples_postseqvar_thresholding_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "glurp_all_called_seqvars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 264,
+     "label": "msp2_all_called_seqvars_all_samples",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 259,
+        "label": "msp2_filtered_empty_samples_postseqvar_thresholding",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_all_called_seqvars_all_samples"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 267,
+     "label": "msp1_all_called_seqvars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 263,
+        "label": "msp1_filtered_empty_samples_postseqvar_thresholding_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp1_all_called_seqvars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 331,
+     "label": "msp2_all_called_sizevars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 327,
+        "label": "msp2_sizevars_0_14_cov_threshold_filtered_empty_samples_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_all_called_sizevars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 348,
+     "label": "msp2_all_called_seqvars_all_samples_r2",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 346,
+        "label": "msp2_filtered_empty_samples_postseqvar_thresholding_r2",
+        "tool": "__FILTER_EMPTY_DATASETS__",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "msp2_all_called_seqvars_all_samples_r2"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    },
+    {
+     "workflow": "wf1_msp2_genotyping_renaming_cov_threshold_20250628.ga",
+     "step_id": 5,
+     "label": "collapsed_collection_wf1",
+     "name": "Collapse Collection",
+     "annotation": null,
+     "input_connections": {
+      "input_list": [
+       {
+        "step": 4,
+        "label": null,
+        "tool": "fasta2tab",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutput": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "output",
+       "action_arguments": {
+        "newname": "collapsed_collection_wf1"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "output"
+     ]
+    }
+   ]
+  }
+ ]
+}

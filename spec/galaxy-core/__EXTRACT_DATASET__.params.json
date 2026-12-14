@@ -1,0 +1,686 @@
+{
+ "tool_id": "__EXTRACT_DATASET__",
+ "pinned_versions_in_ga": [
+  "1.0.1"
+ ],
+ "n_steps": 26,
+ "n_distinct_parameter_sets": 26,
+ "parameter_sets": [
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_IT"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 78,
+     "label": "msp2_Sizevar_blast_ICF_IT_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_SD01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 79,
+     "label": "msp2_Sizevar_blast_ICF_SD01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF4"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 80,
+     "label": "msp2_Sizevar_blast_ICF4_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_ML01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 81,
+     "label": "msp2_Sizevar_blast_ICF_ML01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_GB4"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 82,
+     "label": "msp2_Sizevar_blast_ICF_GB4_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICR"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 83,
+     "label": "msp2_Sizevar_blast_ICR_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF3"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 84,
+     "label": "msp2_Sizevar_blast_ICF3_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF2"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 85,
+     "label": "msp2_Sizevar_blast_ICF2_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F_KE01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 86,
+     "label": "msp2_Sizevar_blast_FC27F_KE01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_GN01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 87,
+     "label": "msp2_Sizevar_blast_ICF_GN01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F_Dd2"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 88,
+     "label": "msp2_Sizevar_blast_FC27F_Dd2_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF_TG01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 89,
+     "label": "msp2_Sizevar_blast_ICF_TG01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27R"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 90,
+     "label": "msp2_Sizevar_blast_FC27R_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F_CD01_SN01"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 91,
+     "label": "msp2_Sizevar_blast_FC27F_CD01_SN01_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F1"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 92,
+     "label": "msp2_Sizevar_blast_FC27F1_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "ICF1"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 93,
+     "label": "msp2_Sizevar_blast_ICF1_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F2"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 94,
+     "label": "msp2_Sizevar_blast_FC27F2_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "FC27F_HB3"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 95,
+     "label": "msp2_Sizevar_blast_FC27F_HB3_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "74.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "GF4"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 96,
+     "label": "glurp_Sizevar_blast_GF4_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "75.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "GNF"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 97,
+     "label": "glurp_Sizevar_blast_GNF_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "75.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "K1F"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 98,
+     "label": "msp1_Sizevar_blast_K1F_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "K1R"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 99,
+     "label": "msp1_Sizevar_blast_K1R_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "MAD20F"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 100,
+     "label": "msp1_Sizevar_blast_MAD20F_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "MAD20R"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 101,
+     "label": "msp1_Sizevar_blast_MAD20R_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "RO33F"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 102,
+     "label": "msp1_Sizevar_blast_RO33F_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "input": "<connected>",
+    "which": {
+     "which_dataset": "by_identifier",
+     "__current_case__": 1,
+     "identifier": "RO33R"
+    }
+   },
+   "steps": [
+    {
+     "workflow": "wf2",
+     "step": 103,
+     "label": "msp1_Sizevar_blast_RO33R_hits",
+     "map_over": null,
+     "inputs": [
+      {
+       "input": "input",
+       "from": [
+        "76.split_output"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

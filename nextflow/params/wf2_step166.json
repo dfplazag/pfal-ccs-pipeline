@@ -1,0 +1,10 @@
+{
+ "alternative": "no",
+ "clean": "yes",
+ "frame": "1",
+ "input1": "<connected>",
+ "out_format1": "fasta",
+ "regions": "",
+ "table": "0",
+ "trim": "yes"
+}

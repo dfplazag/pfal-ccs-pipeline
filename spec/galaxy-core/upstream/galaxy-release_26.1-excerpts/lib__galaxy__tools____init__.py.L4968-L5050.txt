@@ -1,0 +1,87 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/tools/__init__.py lines 4968-5050
+# Topic: RelabelFromFileTool (__RELABEL_FROM_FILE__)
+# Full-file sha256: f86126ff0534018848cf39632bfe5db38358d5d37792a9683fccbb8103e642af
+# ---8<---
+class RelabelFromFileTool(DatabaseOperationTool):
+    tool_type = "relabel_from_file"
+
+    def produce_outputs(self, trans, out_data, output_collections, incoming, history, **kwds):
+        hdca = incoming["input"]
+        how_type = incoming["how"]["how_select"]
+        new_labels_dataset_assoc = incoming["how"]["labels"]
+        strict = string_as_bool(incoming["how"]["strict"])
+        new_elements = {}
+        new_rows = {}
+
+        def add_copied_value_to_new_elements(new_label, dce_object, columns):
+            new_label = new_label.strip()
+            if not re.match(r"^[\w\- \.,]+$", new_label):
+                raise exceptions.MessageException(f"Invalid new collection identifier [{new_label}]")
+            if new_label in new_elements:
+                raise exceptions.MessageException(
+                    f"New identifier [{new_label}] appears twice in resulting collection, these values must be unique."
+                )
+            if getattr(dce_object, "history_content_type", None) == "dataset":
+                copied_value = dce_object.copy(copy_tags=dce_object.tags, flush=False)
+            else:
+                copied_value = dce_object.copy(flush=False)
+            new_elements[new_label] = copied_value
+            new_rows[new_label] = columns
+
+        new_labels_path = new_labels_dataset_assoc.get_file_name()
+        new_labels = self._read_text_file_lines(new_labels_path)
+        if strict and len(hdca.collection.elements) != len(new_labels):
+            raise exceptions.MessageException("Relabel mapping file contains incorrect number of identifiers")
+        if how_type in ["tabular", "tabular_extended"]:
+            # We have a tabular file, where one column lists existing element identifiers,
+            # another one the corresponding new element identifiers.
+            # In tabular_extended mode the two columns ("from" and "to") are user-specified,
+            # while in simple tabular mode they default to the first and second column and
+            # these must be the only two columns in the input.
+            from_index = int(incoming["how"].get("from", 1)) - 1
+            to_index = int(incoming["how"].get("to", 2)) - 1
+            if from_index < 0 or to_index < 0:
+                raise exceptions.MessageException(
+                    "Column < 1 specified for relabel mapping file. Column count starts at 1."
+                )
+            new_labels_dict = {}
+            try:
+                for i, line in enumerate(new_labels, 1):
+                    cols = line.strip().split("\t")
+                    if how_type == "tabular" and len(cols) != 2:
+                        raise exceptions.MessageException(
+                            f"Relabel mapping file contains {len(cols)} columns on line {i}, but 2 are required"
+                        )
+                    new_labels_dict[cols[from_index]] = cols[to_index]
+            except IndexError:
+                raise exceptions.MessageException(
+                    f"Specified column number > number of columns [{len(cols)}] on line {i} of relabel mapping file."
+                )
+            for dce in hdca.collection.elements:
+                dce_object = dce.element_object
+                element_identifier = dce.element_identifier
+                default = None if strict else element_identifier
+                new_label = new_labels_dict.get(element_identifier, default)
+                if not new_label:
+                    raise exceptions.MessageException(f"Failed to find original identifier [{element_identifier}]")
+                add_copied_value_to_new_elements(new_label, dce_object, dce.columns)
+        else:
+            # If new_labels_dataset_assoc is not a two-column tabular dataset we label with the current line of the dataset
+            if hdca.collection.element_count > len(new_labels):
+                raise exceptions.MessageException(
+                    "Relabel mapping file contains less lines than there are collection elements to relabel."
+                )
+            for i, dce in enumerate(hdca.collection.elements):
+                dce_object = dce.element_object
+                add_copied_value_to_new_elements(new_labels[i], dce_object, dce.columns)
+        self._add_datasets_to_history(history, new_elements.values())
+        output_collections.create_collection(
+            next(iter(self.outputs.values())),
+            "output",
+            elements=new_elements,
+            propagate_hda_tags=False,
+            rows=new_rows,
+            column_definitions=hdca.collection.column_definitions,
+        )
+
+

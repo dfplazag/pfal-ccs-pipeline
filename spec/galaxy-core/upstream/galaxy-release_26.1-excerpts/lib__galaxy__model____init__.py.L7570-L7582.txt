@@ -1,0 +1,17 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/model/__init__.py lines 7570-7582
+# Topic: DatasetCollection.elements ordered by element_index
+# Full-file sha256: 1717483b53398403cfdaca64ee32eec342a38ce0914cc2c007f7e7859d5ed9ff
+# ---8<---
+    fields: Mapped[Optional[DATA_COLLECTION_FIELDS]] = mapped_column(JSONType)
+    # if collection_type is 'sample_sheet' (collection of rows that datasets with extra column metadata)
+    column_definitions: Mapped[Optional[SampleSheetColumnDefinitions]] = mapped_column(JSONType)
+
+    elements: Mapped[list["DatasetCollectionElement"]] = relationship(
+        primaryjoin=(lambda: DatasetCollection.id == DatasetCollectionElement.dataset_collection_id),
+        back_populates="collection",
+        order_by=lambda: DatasetCollectionElement.element_index,
+    )
+
+    dict_collection_visible_keys = [
+        "id",
+        "collection_type",

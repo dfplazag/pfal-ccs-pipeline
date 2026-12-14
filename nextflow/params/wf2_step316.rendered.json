@@ -1,0 +1,4 @@
+{
+ "cmd": "bash inputs.sh && mafft-fftns --reorder --thread ${GALAXY_SLOTS:-1} --threadit 0 input.fa > 'outputs/outputAlignment'",
+ "inputs_sh": "cat input.dat >> input.fa"
+}

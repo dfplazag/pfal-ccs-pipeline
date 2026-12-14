@@ -1,0 +1,24 @@
+{
+ "anysymbol": false,
+ "datatype_selection": {
+  "datatype": "",
+  "__current_case__": 0
+ },
+ "flavour": {
+  "type": "mafft-fftns",
+  "__current_case__": 2
+ },
+ "input": {
+  "mapping": "implicit",
+  "__current_case__": 0,
+  "batches": [
+   {
+    "__index__": 0,
+    "inputs": "<runtime>"
+   }
+  ]
+ },
+ "outputFormat": "",
+ "reorder": true,
+ "treeout": false
+}

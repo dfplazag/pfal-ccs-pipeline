@@ -1,0 +1,29 @@
+{
+ "out_opts": [
+  "output_headers_row"
+ ],
+ "precision": "10",
+ "singtabop": {
+  "use_type": "single",
+  "__current_case__": 0,
+  "input": "<connected>",
+  "col_row_names": [
+   "has_row_names"
+  ],
+  "adv": {
+   "header": null,
+   "nrows": null,
+   "skipfooter": null,
+   "skip_blank_lines": true
+  },
+  "user": {
+   "mode": "fulltable",
+   "__current_case__": 4,
+   "general": {
+    "use": "custom",
+    "__current_case__": 3,
+    "fulltable_custom_expr": "table / table.sum(0)"
+   }
+  }
+ }
+}

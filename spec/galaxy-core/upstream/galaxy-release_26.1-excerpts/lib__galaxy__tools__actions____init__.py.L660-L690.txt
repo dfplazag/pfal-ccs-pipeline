@@ -1,0 +1,35 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/tools/actions/__init__.py lines 660-690
+# Topic: metadata_source -> init_meta(copy_from=...) at job creation
+# Full-file sha256: 31106286c92635e32f411670228061cee6c50b4cc8d49e7cd49dfc069ed7ab26
+# ---8<---
+                    )
+            data.copy_tags_to(preserved_tags.values())
+
+            # This may not be necessary with the new parent/child associations
+            data.designation = name
+            # Copy metadata from one of the inputs if requested.
+
+            # metadata source can be either a string referencing an input
+            # or an actual object to copy.
+            metadata_source = output.metadata_source
+            if metadata_source:
+                if isinstance(metadata_source, str):
+                    metadata_source = inp_data.get(metadata_source)
+
+            if metadata_source is not None:
+                data.init_meta(copy_from=metadata_source)
+            else:
+                data.init_meta()
+            # Take dbkey from LAST input
+            data.dbkey = str(input_dbkey)
+            # Set state
+            if completed_job:
+                data.blurb = completed_data.blurb
+                data.peek = completed_data.peek
+                # Copy metadata files into rows this output owns, so purging completed_data keeps them.
+                data.metadata = completed_data.metadata
+            else:
+                data.blurb = "queued"
+            # Set output label
+            data.name = self.get_output_name(
+                output, data, tool, on_text, trans, incoming, history, wrapped_params.params, job_params

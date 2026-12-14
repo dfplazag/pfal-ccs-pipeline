@@ -1,0 +1,11 @@
+{
+ "col1": "2",
+ "col2": "5",
+ "columns": [
+  {
+   "__index__": 0,
+   "datacol": "4"
+  }
+ ],
+ "input1": "<connected>"
+}

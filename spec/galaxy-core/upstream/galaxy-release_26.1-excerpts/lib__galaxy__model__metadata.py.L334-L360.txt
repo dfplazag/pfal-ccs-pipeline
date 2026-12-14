@@ -1,0 +1,31 @@
+# EXCERPT (verbatim) of galaxyproject/galaxy@e6dede47eb7a1c3866d5fec1649af8214d7b1fe9:lib/galaxy/model/metadata.py lines 334-360
+# Topic: MetadataParameter.to_safe_string
+# Full-file sha256: 267945b70a197c71053c968d7ab3f58e926b2995b5c31a0cd706db776c07e811
+# ---8<---
+class MetadataParameter:
+    def __init__(self, spec):
+        self.spec = spec
+
+    def get_field(self, value=None, context=None, other_values=None, **kwd):
+        context = context or {}
+        other_values = other_values or {}
+        return form_builder.TextField(self.spec.name, value=value)
+
+    def to_string(self, value):
+        return str(value)
+
+    def to_safe_string(self, value):
+        return sanitize_lists_to_string(self.to_string(value))
+
+    def make_copy(self, value, target_context: MetadataCollection, source_context):
+        return copy.deepcopy(value)
+
+    @classmethod
+    def marshal(cls, value):
+        """
+        This method should/can be overridden to convert the incoming
+        value to whatever type it is supposed to be.
+        """
+        return value
+
+    def validate(self, value):

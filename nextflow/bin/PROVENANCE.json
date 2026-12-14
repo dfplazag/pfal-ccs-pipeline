@@ -1,0 +1,46 @@
+{
+ "purpose": "Scripts staged into the task work dir as process inputs; nothing here is generated or edited at run time. Each entry says whether it is a third-party Galaxy wrapper script executed unchanged, or written for this pipeline; the 'why' records the decision it implements.",
+ "files": [
+  {
+   "path": "iedb_api-2.15.3+galaxy1/iedb_api.py",
+   "sha256": "ce94a2ee7f05d9eef741bfc1da3ae6ff89c5f6bc23c003025b4d2368738f8159",
+   "tool": "iedb_api 2.15.3+galaxy1 (profile 24.2, requirement python 3.7)",
+   "why": "Decision D4: the pinned iedb_api 2.15.2 posts to http://tools-cluster-interface.iedb.org/tools_api/ which now answers 308; upstream 2.15.3 switches to https. Relative to the pinned 2.15.2 script the only change is that URL line (see iedb_api.py.diff_vs_pinned_2.15.2). Deliberate, documented deviation from the pinned workflow.",
+   "source": "Galaxy Tool Shed, official Mercurial repo https://toolshed.g2.bx.psu.edu/repos/iuc/iedb_api",
+   "changeset_revision": "8c6526a46319",
+   "changeset_node": "8c6526a46319b6cb5ba536ecccc330dec99bfd25",
+   "numeric_revision": 6,
+   "changeset_date": "2025-11-23 16:19 +0000",
+   "upstream_commit": "galaxyproject/tools-iuc 69cdfd826c760c5b091703919ddaee9c9f90d530 (tools/iedb_api)",
+   "retrieval": "hg cat -r 8c6526a46319 from the anonymous hg clone made by the spec agent on 2026-12-13 (clone of https://toolshed.g2.bx.psu.edu/repos/iuc/iedb_api, revisions 0-6; pinned 7ed6dda64a81 = rev 4 is archived in spec/galaxy-tools/iuc__iedb_api)",
+   "hg_archive_sha256_of_full_revision": "9e247bde0b51ad64d9de929107c302113dfb7c8699e076804a3dc339cd594b7c (hg archive -t tgz --prefix iedb_api-8c6526a46319/, generated locally, not kept)"
+  },
+  {
+   "path": "iedb_api-2.15.3+galaxy1/iedb_api.xml",
+   "sha256": "74778f621dd3a5665cd0a6d0bd8298dda657251cc41a840852b12696cd720d19",
+   "note": "Wrapper XML of the same revision, kept for reference only (command template and entered_alleles configfile, which nextflow/generate.py renders). Not executed."
+  },
+  {
+   "path": "iedb_api-2.15.3+galaxy1/iedb_api.py.diff_vs_pinned_2.15.2",
+   "note": "hg diff -r 7ed6dda64a81 -r 8c6526a46319 iedb_api.py"
+  },
+  {
+   "path": "openms_digestor-3.1+galaxy0/fill_ctd.py",
+   "sha256": "bb0086bac2773b14d805cee14797970b229a1bdd3bc30af8005f9f17873f2278",
+   "tool": "Digestor 3.1+galaxy0 helper (pinned wrapper)",
+   "source": "spec/galaxy-tools/galaxyp__openms_digestor/src/openms_digestor-74db964d4818/fill_ctd.py (Tool Shed galaxyp/openms_digestor changeset 74db964d4818, node 74db964d481832a9d532b49df659bd910a7958e2); sha256 equals spec/galaxy-tools/galaxyp__openms_digestor/PROVENANCE.json",
+   "why": "The Galaxy Digestor command writes the CTD with `Digestor -write_ctd`, fills it with this script from Galaxy's args JSON, then runs `Digestor -ini`. The pipeline runs the same sequence inside the pinned OpenMS image (which ships CTDopts 1.5)."
+  },
+  {
+   "path": "detect_read_name_prefix.sh",
+   "note": "Written for this pipeline (not third-party): derives wf2 step 11's first regex (PacBio movie name) from column 2 of collapsed_collection_wf1. See docs/nextflow-design.md."
+  },
+  {
+   "path": "iedb_select_prediction_rows.py",
+   "sha256": "9b8f7abaa63fc39e0d2e1224d1cb20ea88de578298d8971455963797f06d8cf3",
+   "tool": "written for this pipeline (not a Galaxy wrapper)",
+   "why": "Decision D7: replaces the regex \"Consensus\" of wf2 steps 189/389, which matches nothing against IEDB's current recommended-method output, with layout-aware row selection that guarantees column 10 is the percentile rank for the untouched Filter1 c10<=1, or fails. Disabled by --faithful_iedb.",
+   "source": "this repository"
+  }
+ ]
+}

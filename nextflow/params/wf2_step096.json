@@ -1,0 +1,8 @@
+{
+ "input": "<connected>",
+ "which": {
+  "which_dataset": "by_identifier",
+  "__current_case__": 1,
+  "identifier": "GF4"
+ }
+}

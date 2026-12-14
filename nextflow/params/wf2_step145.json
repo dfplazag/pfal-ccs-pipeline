@@ -1,0 +1,13 @@
+{
+ "comment_char": true,
+ "input": "<connected>",
+ "linefilters": [
+  {
+   "__index__": 0,
+   "filter": {
+    "filter_type": "append_line_num",
+    "__current_case__": 3
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "tool_short_id": "bg_uniq",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/bgruening/unique/bg_uniq/0.3"
+ ],
+ "tool_versions": [
+  "0.3"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "7ce75adb93be",
+  "name": "unique",
+  "owner": "bgruening",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 5,
+ "n_distinct_param_sets": 3,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "bg_uniq#1",
+   "n_steps": 2,
+   "params": {
+    "adv_opts": {
+     "__current_case__": 1,
+     "adv_opts_selector": "advanced",
+     "column_end": "4",
+     "column_start": "1"
+    },
+    "ignore_case": false,
+    "input": "<connected>",
+    "is_numeric": false
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/uniq.py false false 1 4 <outfile> <input>",
+    "effective_shell_command (subprocess, shell=True, no LC_ALL)": "sort -u   -t '<TAB>' -k1,4 -o <outfile> <input>"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 284,
+     "label": "glurp_removes_redundant_dnaseqs",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 281,
+        "label": "glurp_Table_phylogenetic_analysis",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "glurp_removes_redundant_dnaseqs"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 289,
+     "label": "msp1_removes_redundant_dnaseqs",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 285,
+        "label": "msp1_Table_phylogenetic_analysis",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp1_removes_redundant_dnaseqs"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "bg_uniq#2",
+   "n_steps": 1,
+   "params": {
+    "adv_opts": {
+     "__current_case__": 1,
+     "adv_opts_selector": "advanced",
+     "column_end": "3",
+     "column_start": "2"
+    },
+    "ignore_case": false,
+    "input": "<connected>",
+    "is_numeric": false
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/uniq.py false false 2 3 <outfile> <input>",
+    "effective_shell_command (subprocess, shell=True, no LC_ALL)": "sort -u   -t '<TAB>' -k2,3 -o <outfile> <input>"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 366,
+     "label": "msp2_unique_protseqs_in_library_tabular",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 363,
+        "label": "msp2_Table_epitope_similarity_analysis",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp2_unique_protseqs_in_library_tabular"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    }
+   ]
+  },
+  {
+   "param_set_id": "bg_uniq#3",
+   "n_steps": 2,
+   "params": {
+    "adv_opts": {
+     "__current_case__": 1,
+     "adv_opts_selector": "advanced",
+     "column_end": "3",
+     "column_start": "1"
+    },
+    "ignore_case": false,
+    "input": "<connected>",
+    "is_numeric": false
+   },
+   "resolved": {
+    "galaxy_command": "python $TOOL_DIR/uniq.py false false 1 3 <outfile> <input>",
+    "effective_shell_command (subprocess, shell=True, no LC_ALL)": "sort -u   -t '<TAB>' -k1,3 -o <outfile> <input>"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 367,
+     "label": "msp2_removes_redundant_protseqs",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 363,
+        "label": "msp2_Table_epitope_similarity_analysis",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp2_removes_redundant_protseqs"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 368,
+     "label": "msp2_removes_redundant_dnaseqs",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "input": [
+       {
+        "step": 365,
+        "label": "msp2_Table_phylogenetic_analysis",
+        "tool": "filter_tabular",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp2_removes_redundant_dnaseqs"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "tool_short_id": "tp_sorted_uniq",
+ "tool_ids": [
+  "toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sorted_uniq/9.5+galaxy0"
+ ],
+ "tool_versions": [
+  "9.5+galaxy0"
+ ],
+ "tool_shed_repository": {
+  "changeset_revision": "6073bb457ec0",
+  "name": "text_processing",
+  "owner": "bgruening",
+  "tool_shed": "toolshed.g2.bx.psu.edu"
+ },
+ "n_steps_total": 4,
+ "n_distinct_param_sets": 1,
+ "note": "params = tool_state from the .ga with __page__/__rerun_remap_job_id__ removed; \"<connected>\" = input wired from another step; \"<runtime>\" = set at runtime. Grouping is on exact equality of the cleaned tool_state. \"resolved\" = command line / config files Galaxy renders from the wrapper Cheetah template for this parameter set ($TOOL_DIR = tool directory; <name> = dataset path placeholders; <TAB> = literal tab).",
+ "distinct_parameter_sets": [
+  {
+   "param_set_id": "tp_sorted_uniq#1",
+   "n_steps": 4,
+   "params": {
+    "adv_opts": {
+     "__current_case__": 1,
+     "adv_opts_selector": "advanced",
+     "column_end": "1",
+     "column_start": "1"
+    },
+    "ignore_case": true,
+    "infile": "<connected>",
+    "is_numeric": false
+   },
+   "resolved": {
+    "galaxy_command": "sort -u -f  -t '<TAB>' -k1,1 -o '<outfile>' '<infile>'"
+   },
+   "steps": [
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 77,
+     "label": "csp_remove_read_redundancies",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 73,
+        "label": "csp_Final_PCR_w_seqs_and_sample_name",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "csp_remove_read_redundancies"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 168,
+     "label": "glurp_remove_read_redundancies",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 163,
+        "label": "glurp_Final_PCR_w_seqs_and_sample_name",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "glurp_remove_read_redundancies"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 172,
+     "label": "msp2_remove_read_redundancies",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 167,
+        "label": "msp2_Final_PCR_w_seqs_and_sample_name",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp2_remove_read_redundancies"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    },
+    {
+     "workflow": "Fast_complete_wf2_msp2_csp_msp1_glurp_v3_FPR0_001_20250628.ga",
+     "step_id": 174,
+     "label": "msp1_remove_read_redundancies",
+     "name": "Unique",
+     "annotation": null,
+     "input_connections": {
+      "infile": [
+       {
+        "step": 169,
+        "label": "msp1_Final_PCR_w_seqs_and_sample_name",
+        "tool": "tp_easyjoin_tool",
+        "output": "output"
+       }
+      ]
+     },
+     "post_job_actions": {
+      "RenameDatasetActionoutfile": {
+       "action_type": "RenameDatasetAction",
+       "output_name": "outfile",
+       "action_arguments": {
+        "newname": "msp1_remove_read_redundancies"
+       }
+      }
+     },
+     "when": null,
+     "workflow_outputs": [
+      "outfile"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "FASTA": {
+  "ID": "parent",
+  "description": "keep"
+ },
+ "OPTIONAL_OUTPUTS": null,
+ "adv_opts": {
+  "force": false,
+  "test": "False"
+ },
+ "adv_opts_cond": {
+  "__current_case__": 1,
+  "adv_opts_selector": "advanced",
+  "force": false,
+  "test": "False"
+ },
+ "enzyme": "unspecific cleavage",
+ "in": "<connected>",
+ "max_length": "13",
+ "min_length": "13",
+ "missed_cleavages": "1",
+ "out_type": "fasta"
+}
